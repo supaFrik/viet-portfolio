@@ -213,7 +213,7 @@
       var hashSlug = hashMatch[1].toLowerCase();
       return CASES[hashSlug] ? hashSlug : null;
     }
-    var match = str.match(/(?:^|\/|\.\.\/|\.\//)work\/([a-z0-9-]+)(?:\/(?:index\.html)?)?$/i);
+    var match = str.match(/(?:^|\/)work\/([a-z0-9-]+)(?:\/(?:index\.html)?)?$/i);
     if (!match) {
       match = str.match(/^\.\/([a-z0-9-]+)(?:\/(?:index\.html)?)?$/i);
     }
