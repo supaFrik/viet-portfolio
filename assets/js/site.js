@@ -210,7 +210,7 @@
       var design = word.dataset.kind === 'design';
       effect.innerHTML = design
         ? '<i></i><i></i><i></i><i></i><small></small>'
-        : '<code><small>site.ts</small><b>const</b> site = <em>build</em>();</code>';
+        : '<code><small>site.ts</small><em>build</em>(ui)</code>';
       if (word.dataset.kind === 'flow') {
         effect.innerHTML = '<span class="flow-chain"><span><small>01</small>Input</span><i></i><span><small>02</small>Model</span><i></i><span><small>03</small>Review</span></span>';
       }
@@ -778,10 +778,13 @@
   glow.className = 'pointer-light';
   glow.setAttribute('aria-hidden','true');
   document.body.append(glow);
+  let dimTimer;
   window.addEventListener('pointermove', event => {
-    if (!motion.matches) return;
+    if (!motion.matches || event.pointerType === 'touch') return;
+    clearTimeout(dimTimer);
     glow.style.transform = 'translate3d('+event.clientX+'px,'+event.clientY+'px,0) translate(-50%,-50%)';
     glow.style.opacity = 1;
+    dimTimer = setTimeout(() => { glow.style.opacity = 0; }, 90);
   }, {passive:true});
   document.documentElement.addEventListener('pointerleave', () => glow.style.opacity = 0);
 
@@ -797,7 +800,7 @@
     let frame = 0;
     function draw(now) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      waves = waves.filter(wave => motion.matches && now - wave.start < 720);
+      waves = waves.filter(wave => motion.matches && now - wave.start < 800);
       const box = art.getBoundingClientRect();
       const bounds = image.getBoundingClientRect();
       const fit = Math.max(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
@@ -806,18 +809,24 @@
       const left = bounds.left - box.left + (bounds.width - w) / 2;
       const top = bounds.top - box.top + (bounds.height - h) / 2;
       for (const wave of waves) {
-        const t = Math.max(0, (now - wave.start) / 720);
-        const radius = 18 + 80 * t;
+        const t = Math.max(0, (now - wave.start) / 800);
+        const radius = 16 + 70 * t;
         // Nested discs refract a small patch of the same crop as the underlying photo.
-        for (let r = radius; r > 1; r -= 2) {
-          const stretch = 1 + .16 * Math.sin((radius - r) / 7) * (1 - t) * Math.min(1, (radius - r) / 10);
+        for (let r = radius; r > 1; r -= 3) {
+          const stretch = 1 + .13 * Math.sin((radius - r) / 8) * (1 - t) ** 2 * Math.min(1, (radius - r) / 10);
           ctx.save();
           ctx.beginPath();
           ctx.arc(wave.x, wave.y, r, 0, 2 * Math.PI);
           ctx.clip();
           ctx.translate(wave.x, wave.y);
           ctx.scale(stretch, stretch);
-          ctx.drawImage(image, left - wave.x, top - wave.y, w, h);
+          // Sample just the affected disc from the full-resolution photo.
+          const diameter = 2 * r / stretch;
+          ctx.drawImage(image,
+            (wave.x - left - diameter / 2) * image.naturalWidth / w,
+            (wave.y - top - diameter / 2) * image.naturalHeight / h,
+            diameter * image.naturalWidth / w, diameter * image.naturalHeight / h,
+            -diameter / 2, -diameter / 2, diameter, diameter);
           ctx.restore();
         }
       }
