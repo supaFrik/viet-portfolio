@@ -591,3 +591,4 @@ footer .actions .oi-btn:first-child {background:var(--oi-ink);color:var(--oi-bg)
 .viet-title .flow-chain {justify-content:center;width:100%;font-size:min(14px,6cqi)}
 .viet-title .flow-chain > span {position:relative;padding:.15em .35em}
 .viet-title .flow-chain small {position:static;background:transparent;color:inherit;padding:0;font-size:.7em}
+@media (max-width:600px) {body:has(.viet-title) .profile-badge {display:none}}
