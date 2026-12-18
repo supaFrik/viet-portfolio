@@ -1,0 +1,26 @@
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1200" fill="#292524"/>
+  <rect x="88" y="84" width="1424" height="980" rx="14" fill="#F5F5F4"/>
+  <!-- Left aside -->
+  <text x="156" y="218" fill="#78716C" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="16">OR JUST WRITE</text>
+  <text x="156" y="256" fill="#1C1917" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600">tqv2005tc@gmail.com</text>
+  <text x="156" y="346" fill="#78716C" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="16">HANOI</text>
+  <text x="156" y="384" fill="#1C1917" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600">GMT+7 Live Clock</text>
+  <!-- Right interactive sentence -->
+  <text x="536" y="264" fill="#1C1917" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="58" font-weight="500" letter-spacing="-2">Hi Viet, I'm _________</text>
+  <text x="536" y="362" fill="#1C1917" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="58" font-weight="500" letter-spacing="-2">I need</text>
+  <rect x="722" y="308" width="286" height="68" rx="4" fill="#1C1917"/>
+  <text x="865" y="358" text-anchor="middle" fill="#F5F5F4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="48" font-weight="500">a website</text>
+  <text x="1032" y="362" fill="#78716C" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="48">/ an online store</text>
+  <text x="536" y="460" fill="#1C1917" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="58" font-weight="500" letter-spacing="-2">built</text>
+  <rect x="680" y="406" width="352" height="68" rx="4" fill="#1C1917"/>
+  <text x="856" y="456" text-anchor="middle" fill="#F5F5F4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="48" font-weight="500">for customers</text>
+  <text x="1056" y="460" fill="#78716C" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="48">/ for my team</text>
+  <text x="536" y="558" fill="#1C1917" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="58" font-weight="500" letter-spacing="-2">Write back to ____________.</text>
+  <!-- Notes + Send button -->
+  <line x1="536" y1="736" x2="1420" y2="736" stroke="#1C1917" stroke-opacity="0.24" stroke-width="2"/>
+  <rect x="536" y="810" width="220" height="68" rx="4" fill="#1C1917"/>
+  <text x="646" y="852" text-anchor="middle" fill="#F5F5F4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="500">Send it →</text>
+  <text x="88" y="1132" fill="#A8A29E" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="22" letter-spacing="2">PORTFOLIO · 04 / GUIDED CONTACT BRIEF</text>
+  <text x="1512" y="1132" text-anchor="end" fill="#F54900" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="20" letter-spacing="1.5">PLACEHOLDER · 4:3</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg width="960" height="1200" viewBox="0 0 960 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="1200" fill="#292524"/>
+  <rect x="36" y="36" width="888" height="1128" rx="4" stroke="#F5F5F4" stroke-opacity="0.18" stroke-width="2"/>
+  <line x1="36" y1="120" x2="924" y2="120" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="1.5"/>
+  <line x1="36" y1="1064" x2="924" y2="1064" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="68" y="88" fill="#A8A29E" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="22" letter-spacing="2">PORTRAIT</text>
+  <text x="892" y="88" text-anchor="end" fill="#F54900" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="22" letter-spacing="2">4:5</text>
+  <rect x="190" y="210" width="580" height="690" rx="8" fill="#1C1917"/>
+  <circle cx="480" cy="442" r="108" fill="#F5F5F4" fill-opacity="0.14"/>
+  <path d="M296 860C296 716 378 624 480 624C582 624 664 716 664 860V900H296V860Z" fill="#F5F5F4" fill-opacity="0.14"/>
+  <circle cx="722" cy="258" r="14" fill="#F54900"/>
+  <text x="480" y="970" text-anchor="middle" fill="#F5F5F4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="38" font-weight="600" letter-spacing="-1">Vxet Trxnh</text>
+  <text x="480" y="1014" text-anchor="middle" fill="#A8A29E" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="20" letter-spacing="1.5">4:5 PORTRAIT SLOT</text>
+  <text x="68" y="1122" fill="#A8A29E" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="20" letter-spacing="1.5">HANOI · GMT+7</text>
+  <text x="892" y="1122" text-anchor="end" fill="#F5F5F4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="20" letter-spacing="1.5">SUPAFRIKYY</text>
+</svg>

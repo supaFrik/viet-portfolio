@@ -1,0 +1,38 @@
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1200" fill="#1C1917"/>
+  <rect x="88" y="84" width="1424" height="980" rx="14" fill="#F5F5F4"/>
+  <rect x="88" y="84" width="1424" height="58" rx="14" fill="#E7E5E4"/>
+  <rect x="88" y="120" width="1424" height="22" fill="#E7E5E4"/>
+  <text x="800" y="119" text-anchor="middle" fill="#57534E" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="16">vietwear.pro.vn/orders/VW-2048</text>
+  <text x="160" y="246" fill="#0BA954" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="18" letter-spacing="2">ORDER CONFIRMED · #VW-2048</text>
+  <text x="160" y="316" fill="#1C1917" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="-1.5">Your order is on the way.</text>
+  <!-- Timeline bar -->
+  <line x1="210" y1="440" x2="1390" y2="440" stroke="#D6D3D1" stroke-width="8" stroke-linecap="round"/>
+  <line x1="210" y1="440" x2="996" y2="440" stroke="#F54900" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="210" cy="440" r="18" fill="#F54900"/>
+  <circle cx="603" cy="440" r="18" fill="#F54900"/>
+  <circle cx="996" cy="440" r="22" fill="#1C1917" stroke="#F54900" stroke-width="6"/>
+  <circle cx="1390" cy="440" r="18" fill="#D6D3D1"/>
+  <text x="210" y="504" text-anchor="middle" fill="#1C1917" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="17">PLACED</text>
+  <text x="603" y="504" text-anchor="middle" fill="#1C1917" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="17">PAID</text>
+  <text x="996" y="504" text-anchor="middle" fill="#1C1917" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="17" font-weight="700">IN TRANSIT</text>
+  <text x="1390" y="504" text-anchor="middle" fill="#78716C" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="17">DELIVERED</text>
+  <!-- Order details cards -->
+  <rect x="160" y="576" width="612" height="388" rx="10" fill="#E7E5E4"/>
+  <text x="204" y="636" fill="#1C1917" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="600">Items in shipment</text>
+  <rect x="204" y="676" width="104" height="104" rx="8" fill="#D6D3D1"/>
+  <rect x="332" y="698" width="240" height="18" rx="9" fill="#1C1917" fill-opacity="0.72"/>
+  <rect x="332" y="734" width="160" height="14" rx="7" fill="#57534E" fill-opacity="0.5"/>
+  <rect x="204" y="810" width="104" height="104" rx="8" fill="#D6D3D1"/>
+  <rect x="332" y="832" width="210" height="18" rx="9" fill="#1C1917" fill-opacity="0.72"/>
+  <rect x="332" y="868" width="140" height="14" rx="7" fill="#57534E" fill-opacity="0.5"/>
+  <rect x="828" y="576" width="612" height="388" rx="10" fill="#292524"/>
+  <text x="872" y="636" fill="#F5F5F4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" font-weight="600">Delivery Updates</text>
+  <rect x="872" y="688" width="380" height="16" rx="8" fill="#F5F5F4" fill-opacity="0.75"/>
+  <rect x="872" y="724" width="240" height="12" rx="6" fill="#A8A29E" fill-opacity="0.5"/>
+  <rect x="872" y="782" width="340" height="16" rx="8" fill="#F5F5F4" fill-opacity="0.45"/>
+  <rect x="872" y="818" width="210" height="12" rx="6" fill="#A8A29E" fill-opacity="0.35"/>
+  <rect x="872" y="876" width="310" height="16" rx="8" fill="#F5F5F4" fill-opacity="0.45"/>
+  <text x="88" y="1132" fill="#A8A29E" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="22" letter-spacing="2">VIETWEAR · 04 / ORDER TRACKING</text>
+  <text x="1512" y="1132" text-anchor="end" fill="#F54900" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="20" letter-spacing="1.5">PLACEHOLDER · 4:3</text>
+</svg>

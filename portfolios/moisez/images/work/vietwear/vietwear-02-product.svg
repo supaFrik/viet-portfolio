@@ -1,0 +1,44 @@
+<svg width="1600" height="1200" viewBox="0 0 1600 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1600" height="1200" fill="#1C1917"/>
+  <rect x="88" y="84" width="1424" height="980" rx="14" fill="#F5F5F4"/>
+  <rect x="88" y="84" width="1424" height="58" rx="14" fill="#E7E5E4"/>
+  <rect x="88" y="120" width="1424" height="22" fill="#E7E5E4"/>
+  <text x="800" y="119" text-anchor="middle" fill="#57534E" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="16">vietwear.pro.vn/product</text>
+  <!-- Product image panel -->
+  <rect x="148" y="200" width="660" height="660" rx="10" fill="#E7E5E4"/>
+  <circle cx="478" cy="520" r="185" fill="#1C1917" fill-opacity="0.06"/>
+  <path d="M298 564C376 544 458 492 522 436L578 480C618 508 662 522 698 532C714 538 722 554 714 572C706 588 688 596 668 596H316C288 596 274 570 298 564Z" fill="#1C1917" fill-opacity="0.22"/>
+  <rect x="148" y="886" width="148" height="114" rx="8" fill="#D6D3D1"/>
+  <rect x="318" y="886" width="148" height="114" rx="8" fill="#E7E5E4"/>
+  <rect x="488" y="886" width="148" height="114" rx="8" fill="#E7E5E4"/>
+  <rect x="658" y="886" width="148" height="114" rx="8" fill="#E7E5E4"/>
+  <!-- Right details column -->
+  <text x="876" y="246" fill="#F54900" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="18" letter-spacing="2">IN STOCK · READY TO SHIP</text>
+  <text x="876" y="314" fill="#1C1917" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="52" font-weight="700" letter-spacing="-1.5">Air Runner Low</text>
+  <text x="876" y="370" fill="#57534E" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="26">2,850,000 VND</text>
+  <!-- Color dots -->
+  <text x="876" y="444" fill="#57534E" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="16" letter-spacing="1.5">COLORWAY</text>
+  <circle cx="898" cy="488" r="20" fill="#1C1917" stroke="#F54900" stroke-width="4"/>
+  <circle cx="956" cy="488" r="20" fill="#D6D3D1"/>
+  <circle cx="1014" cy="488" r="20" fill="#F54900"/>
+  <!-- Size grid -->
+  <text x="876" y="566" fill="#57534E" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="16" letter-spacing="1.5">SELECT SIZE (EU)</text>
+  <rect x="876" y="592" width="104" height="62" rx="6" stroke="#1C1917" stroke-opacity="0.25" stroke-width="2"/>
+  <text x="928" y="630" text-anchor="middle" fill="#1C1917" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="20">39</text>
+  <rect x="996" y="592" width="104" height="62" rx="6" stroke="#1C1917" stroke-opacity="0.25" stroke-width="2"/>
+  <text x="1048" y="630" text-anchor="middle" fill="#1C1917" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="20">40</text>
+  <rect x="1116" y="592" width="104" height="62" rx="6" fill="#1C1917"/>
+  <text x="1168" y="630" text-anchor="middle" fill="#F5F5F4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="20">41</text>
+  <rect x="1236" y="592" width="104" height="62" rx="6" stroke="#1C1917" stroke-opacity="0.25" stroke-width="2"/>
+  <text x="1288" y="630" text-anchor="middle" fill="#1C1917" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="20">42</text>
+  <rect x="1356" y="592" width="104" height="62" rx="6" stroke="#1C1917" stroke-opacity="0.25" stroke-width="2"/>
+  <text x="1408" y="630" text-anchor="middle" fill="#1C1917" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="20">43</text>
+  <!-- CTA -->
+  <rect x="876" y="704" width="584" height="68" rx="6" fill="#F54900"/>
+  <text x="1168" y="746" text-anchor="middle" fill="#F5F5F4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="20" font-weight="600">ADD TO BAG</text>
+  <rect x="876" y="810" width="584" height="16" rx="8" fill="#1C1917" fill-opacity="0.16"/>
+  <rect x="876" y="844" width="490" height="16" rx="8" fill="#1C1917" fill-opacity="0.12"/>
+  <rect x="876" y="878" width="410" height="16" rx="8" fill="#1C1917" fill-opacity="0.12"/>
+  <text x="88" y="1132" fill="#A8A29E" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="22" letter-spacing="2">VIETWEAR · 02 / PRODUCT &amp; SIZE SELECTION</text>
+  <text x="1512" y="1132" text-anchor="end" fill="#F54900" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="20" letter-spacing="1.5">PLACEHOLDER · 4:3</text>
+</svg>

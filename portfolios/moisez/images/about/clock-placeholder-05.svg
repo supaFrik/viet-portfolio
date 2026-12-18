@@ -1,0 +1,20 @@
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1080" height="1080" fill="#262825"/>
+  <rect x="48" y="48" width="984" height="984" rx="4" stroke="#F5F5F4" stroke-opacity="0.18" stroke-width="2"/>
+  <line x1="48" y1="142" x2="1032" y2="142" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="1.5"/>
+  <line x1="48" y1="938" x2="1032" y2="938" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="84" y="104" fill="#D6D3D1" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="24" letter-spacing="2.5">OFF THE CLOCK</text>
+  <text x="996" y="104" text-anchor="end" fill="#F54900" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="24" letter-spacing="2.5">05 / 06</text>
+  <rect x="210" y="230" width="660" height="620" rx="6" fill="#323530"/>
+  <line x1="312" y1="230" x2="312" y2="850" stroke="#F54900" stroke-opacity="0.65" stroke-width="2.5"/>
+  <line x1="210" y1="350" x2="870" y2="350" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="2"/>
+  <line x1="210" y1="450" x2="870" y2="450" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="2"/>
+  <line x1="210" y1="550" x2="870" y2="550" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="2"/>
+  <line x1="210" y1="650" x2="870" y2="650" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="2"/>
+  <line x1="210" y1="750" x2="870" y2="750" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="2"/>
+  <path d="M364 410C436 376 508 446 582 412C644 384 704 426 764 402" stroke="#F5F5F4" stroke-opacity="0.82" stroke-width="4" stroke-linecap="round"/>
+  <rect x="364" y="492" width="210" height="120" rx="4" stroke="#F5F5F4" stroke-opacity="0.52" stroke-width="3"/>
+  <circle cx="716" cy="552" r="56" stroke="#F54900" stroke-width="4"/>
+  <text x="84" y="998" fill="#A8A29E" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="22" letter-spacing="2">FRAME 05 · NOTES</text>
+  <text x="996" y="998" text-anchor="end" fill="#F5F5F4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="22" letter-spacing="2">1:1</text>
+</svg>

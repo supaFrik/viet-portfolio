@@ -1,0 +1,16 @@
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1080" height="1080" fill="#27272A"/>
+  <rect x="48" y="48" width="984" height="984" rx="4" stroke="#F5F5F4" stroke-opacity="0.18" stroke-width="2"/>
+  <line x1="48" y1="142" x2="1032" y2="142" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="1.5"/>
+  <line x1="48" y1="938" x2="1032" y2="938" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="84" y="104" fill="#D4D4D8" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="24" letter-spacing="2.5">OFF THE CLOCK</text>
+  <text x="996" y="104" text-anchor="end" fill="#F54900" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="24" letter-spacing="2.5">04 / 06</text>
+  <rect x="200" y="256" width="680" height="568" rx="8" stroke="#F5F5F4" stroke-opacity="0.28" stroke-width="3"/>
+  <circle cx="540" cy="540" r="192" fill="#F5F5F4" fill-opacity="0.08"/>
+  <circle cx="540" cy="540" r="126" stroke="#F5F5F4" stroke-opacity="0.46" stroke-width="3"/>
+  <circle cx="540" cy="540" r="64" stroke="#F5F5F4" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="8 8"/>
+  <circle cx="540" cy="540" r="22" fill="#F54900"/>
+  <rect x="268" y="312" width="108" height="30" rx="4" fill="#F5F5F4" fill-opacity="0.22"/>
+  <text x="84" y="998" fill="#A1A1AA" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="22" letter-spacing="2">FRAME 04 · HOBBY</text>
+  <text x="996" y="998" text-anchor="end" fill="#F5F5F4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="22" letter-spacing="2">1:1</text>
+</svg>

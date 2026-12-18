@@ -1,0 +1,151 @@
+{
+  "sourceSite": "https://moisez.com/",
+  "sourcePages": [
+    "https://moisez.com/",
+    "https://moisez.com/work/",
+    "https://moisez.com/about/",
+    "https://moisez.com/contact/"
+  ],
+  "author": "Moiséz (Moises Solorzano)",
+  "notes": "Localized assets preserved from the user-specified reference website https://moisez.com/ (Home, Work, About, Contact) for standalone offline recreation. Third-party analytics/beacon scripts (Umami, Cloudflare Insights) and external Web3Forms credentials were omitted.",
+  "assets": {
+    "fonts": [
+      { "localPath": "fonts/SaansVF.woff2", "sourceUrl": "https://moisez.com/fonts/SaansVF.woff2" },
+      { "localPath": "fonts/SaansVFItalics.woff2", "sourceUrl": "https://moisez.com/fonts/SaansVFItalics.woff2" },
+      { "localPath": "fonts/officecodepro-regular.woff2", "sourceUrl": "https://moisez.com/fonts/officecodepro-regular.woff2" }
+    ],
+    "brandAndUi": [
+      { "localPath": "favicon.ico", "sourceUrl": "https://moisez.com/favicon.ico" },
+      { "localPath": "images/favicon.svg", "sourceUrl": "https://moisez.com/images/favicon.svg" },
+      { "localPath": "images/apple-touch-icon.png", "sourceUrl": "https://moisez.com/images/apple-touch-icon.png" },
+      { "localPath": "images/moisez_logo.svg", "sourceUrl": "https://moisez.com/images/moisez_logo.svg" },
+      { "localPath": "images/noise_1noise.avif", "sourceUrl": "https://moisez.com/images/noise_1noise.avif" },
+      { "localPath": "images/shapes/black_big_shape.svg", "sourceUrl": "https://moisez.com/images/shapes/black_big_shape.svg" },
+      { "localPath": "images/shapes/orange_big_shape.svg", "sourceUrl": "https://moisez.com/images/shapes/orange_big_shape.svg" },
+      { "localPath": "images/shapes/paper_big_shape.svg", "sourceUrl": "https://moisez.com/images/shapes/paper_big_shape.svg" },
+      { "localPath": "images/underlines/underline-01.svg", "sourceUrl": "https://moisez.com/images/underlines/underline-01.svg" },
+      { "localPath": "images/underlines/underline-02.svg", "sourceUrl": "https://moisez.com/images/underlines/underline-02.svg" },
+      { "localPath": "images/underlines/underline-07.svg", "sourceUrl": "https://moisez.com/images/underlines/underline-07.svg" },
+      { "localPath": "images/underlines/underline-10.svg", "sourceUrl": "https://moisez.com/images/underlines/underline-10.svg" }
+    ],
+    "projectPhotography": [
+      {
+        "project": "Tribu",
+        "localPrefix": "images/work/tribu/",
+        "files": [
+          "tribu-1-{480,720,960,1920}.webp",
+          "tribu-2-{480,720,960,1920}.webp",
+          "tribu-3-{480,720,960,1920}.webp",
+          "tribu-4-{480,720,960,1920}.webp",
+          "tribu-5-{480,720,960,1920}.webp",
+          "t-shirts-v1-{480,720,960,1920}.webp",
+          "t-shirts-v3-{480,720,960,1920}.webp",
+          "t-shirts-v4-{480,720,960,1920}.webp"
+        ],
+        "sourcePrefix": "https://moisez.com/images/work/tribu/"
+      },
+      {
+        "project": "TSG Ferretería",
+        "localPrefix": "images/work/tsg-ferreteria/",
+        "files": [
+          "tsg-bag-{480,720,960,1920}.webp",
+          "tsg-billboard-{480,720,960,1920}.webp",
+          "tsg-bottle-{480,720,960,1920}.webp",
+          "tsg-mobile-{480,720,960,1920}.webp",
+          "tsg-truck-{480,720,960,1920}.webp",
+          "tsg-web-{480,720,960,1920}.webp"
+        ],
+        "sourcePrefix": "https://moisez.com/images/work/tsg-ferreteria/"
+      },
+      {
+        "project": "21 Movement Reset",
+        "localPrefix": "images/work/21-movement-reset/",
+        "files": [
+          "21-movement-banner-{480,720,960,1920}.webp",
+          "21-movement-bottle-{480,720,960,1920}.webp",
+          "21-movement-business-card-{480,720,960,1920}.webp",
+          "21-movement-id-card-{480,720,960,1920}.webp",
+          "21-movement-street-sign-{480,720,960,1920}.webp",
+          "21-movement-tote-bag-{480,720,960,1920}.webp"
+        ],
+        "sourcePrefix": "https://moisez.com/images/work/21-movement-reset/"
+      },
+      {
+        "project": "Inzone",
+        "localPrefix": "images/work/inzone/",
+        "files": [
+          "inzone-01-{480,720,960,1920}.webp",
+          "inzone-02-{480,720,960,1920}.webp",
+          "inzone-03-{480,720,960,1920}.webp",
+          "inzone-04-{480,720,960,1920}.webp",
+          "inzone-05-{480,720,960,1920}.webp",
+          "inzone-06-{480,720,960,1920}.webp",
+          "inzone-07-{480,720,960,1920}.webp",
+          "inzone-08-{480,720,960,1920}.webp"
+        ],
+        "sourcePrefix": "https://moisez.com/images/work/inzone/"
+      },
+      {
+        "project": "Footy",
+        "localPrefix": "images/work/footy/",
+        "files": [
+          "footy-01-{480,720,960,1920}.webp",
+          "footy-02-{480,720,960,1920}.webp",
+          "footy-03-{480,720,960,1920}.webp",
+          "footy-04-{480,720,960,1920}.webp",
+          "footy-05-{480,720,960,1920}.webp",
+          "footy-06-{480,720,960,1920}.webp"
+        ],
+        "sourcePrefix": "https://moisez.com/images/work/footy/"
+      },
+      {
+        "project": "Ley de Murphy",
+        "localPrefix": "images/work/ley-de-murphy/",
+        "files": [
+          "ldm-binary-{480,720,960,1920}.webp",
+          "ldm-footer-tablet-{480,720,960,1920}.webp",
+          "ldm-hero-display-{480,720,960,1920}.webp",
+          "ldm-home-{480,720,960,1920}.webp",
+          "ldm-services-display-{480,720,960,1920}.webp",
+          "ldm-statement-phone-{480,720,960,1920}.webp",
+          "ldm-work-{480,720,960,1920}.webp",
+          "ldm-work-phone-{480,720,960,1920}.webp"
+        ],
+        "sourcePrefix": "https://moisez.com/images/work/ley-de-murphy/"
+      }
+    ],
+    "aboutPhotography": [
+      { "localPath": "images/about/portrait-480.webp", "sourceUrl": "https://moisez.com/images/about/portrait-480.webp" },
+      { "localPath": "images/about/portrait-960.webp", "sourceUrl": "https://moisez.com/images/about/portrait-960.webp" },
+      { "localPath": "images/about/clock-dog-540.webp", "sourceUrl": "https://moisez.com/images/about/clock-dog-540.webp" },
+      { "localPath": "images/about/clock-dog-1080.webp", "sourceUrl": "https://moisez.com/images/about/clock-dog-1080.webp" },
+      { "localPath": "images/about/clock-sketch-540.webp", "sourceUrl": "https://moisez.com/images/about/clock-sketch-540.webp" },
+      { "localPath": "images/about/clock-sketch-941.webp", "sourceUrl": "https://moisez.com/images/about/clock-sketch-941.webp" },
+      { "localPath": "images/about/clock-guitars-540.webp", "sourceUrl": "https://moisez.com/images/about/clock-guitars-540.webp" },
+      { "localPath": "images/about/clock-guitars-1080.webp", "sourceUrl": "https://moisez.com/images/about/clock-guitars-1080.webp" },
+      { "localPath": "images/about/clock-camera-540.webp", "sourceUrl": "https://moisez.com/images/about/clock-camera-540.webp" },
+      { "localPath": "images/about/clock-camera-1080.webp", "sourceUrl": "https://moisez.com/images/about/clock-camera-1080.webp" },
+      { "localPath": "images/about/clock-tennis-540.webp", "sourceUrl": "https://moisez.com/images/about/clock-tennis-540.webp" },
+      { "localPath": "images/about/clock-tennis-1080.webp", "sourceUrl": "https://moisez.com/images/about/clock-tennis-1080.webp" },
+      { "localPath": "images/about/clock-guitar-wall-540.webp", "sourceUrl": "https://moisez.com/images/about/clock-guitar-wall-540.webp" },
+      { "localPath": "images/about/clock-guitar-wall-1080.webp", "sourceUrl": "https://moisez.com/images/about/clock-guitar-wall-1080.webp" }
+    ],
+    "clientLogos": [
+      { "localPath": "images/logos/tribu.svg", "sourceUrl": "https://moisez.com/images/logos/tribu.svg" },
+      { "localPath": "images/logos/tsg.svg", "sourceUrl": "https://moisez.com/images/logos/tsg.svg" },
+      { "localPath": "images/logos/21-movement-reset.svg", "sourceUrl": "https://moisez.com/images/logos/21-movement-reset.svg" },
+      { "localPath": "images/logos/footy.svg", "sourceUrl": "https://moisez.com/images/logos/footy.svg" },
+      { "localPath": "images/logos/inzone.svg", "sourceUrl": "https://moisez.com/images/logos/inzone.svg" },
+      { "localPath": "images/logos/dualboot-partners.svg", "sourceUrl": "https://moisez.com/images/logos/dualboot-partners.svg" },
+      { "localPath": "images/logos/practia.svg", "sourceUrl": "https://moisez.com/images/logos/practia.svg" },
+      { "localPath": "images/logos/mercadosincro.svg", "sourceUrl": "https://moisez.com/images/logos/mercadosincro.svg" },
+      { "localPath": "images/logos/stream-uy.svg", "sourceUrl": "https://moisez.com/images/logos/stream-uy.svg" },
+      { "localPath": "images/logos/progrecity.svg", "sourceUrl": "https://moisez.com/images/logos/progrecity.svg" },
+      { "localPath": "images/logos/ley-de-murphy.svg", "sourceUrl": "https://moisez.com/images/logos/ley-de-murphy.svg" }
+    ],
+    "vendorLibraries": [
+      { "localPath": "js/vendor.js", "sourceUrl": "https://moisez.com/js/vendor.d0cb7418.js" },
+      { "localPath": "js/vendor/matter.min.js", "sourceUrl": "https://moisez.com/js/vendor/matter.min.js" }
+    ]
+  }
+}

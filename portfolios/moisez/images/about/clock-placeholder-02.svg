@@ -1,0 +1,25 @@
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1080" height="1080" fill="#292524"/>
+  <rect x="48" y="48" width="984" height="984" rx="4" stroke="#F5F5F4" stroke-opacity="0.18" stroke-width="2"/>
+  <line x1="48" y1="142" x2="1032" y2="142" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="1.5"/>
+  <line x1="48" y1="938" x2="1032" y2="938" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="84" y="104" fill="#D6D3D1" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="24" letter-spacing="2.5">OFF THE CLOCK</text>
+  <text x="996" y="104" text-anchor="end" fill="#F54900" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="24" letter-spacing="2.5">02 / 06</text>
+  <g stroke="#F5F5F4" stroke-opacity="0.16" stroke-width="2">
+    <line x1="168" y1="240" x2="912" y2="240"/>
+    <line x1="168" y1="360" x2="912" y2="360"/>
+    <line x1="168" y1="480" x2="912" y2="480"/>
+    <line x1="168" y1="600" x2="912" y2="600"/>
+    <line x1="168" y1="720" x2="912" y2="720"/>
+    <line x1="168" y1="840" x2="912" y2="840"/>
+    <line x1="168" y1="240" x2="168" y2="840"/>
+    <line x1="416" y1="240" x2="416" y2="840"/>
+    <line x1="664" y1="240" x2="664" y2="840"/>
+    <line x1="912" y1="240" x2="912" y2="840"/>
+  </g>
+  <rect x="416" y="360" width="248" height="240" fill="#F54900"/>
+  <rect x="168" y="600" width="248" height="240" fill="#F5F5F4" fill-opacity="0.1"/>
+  <text x="540" y="492" text-anchor="middle" fill="#F5F5F4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="44" font-weight="600" letter-spacing="-1">21.0°N</text>
+  <text x="84" y="998" fill="#A8A29E" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="22" letter-spacing="2">FRAME 02 · HANOI</text>
+  <text x="996" y="998" text-anchor="end" fill="#F5F5F4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="22" letter-spacing="2">1:1</text>
+</svg>

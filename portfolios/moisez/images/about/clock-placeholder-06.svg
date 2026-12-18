@@ -1,0 +1,15 @@
+<svg width="1080" height="1080" viewBox="0 0 1080 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1080" height="1080" fill="#3B2F2B"/>
+  <rect x="48" y="48" width="984" height="984" rx="4" stroke="#F5F5F4" stroke-opacity="0.2" stroke-width="2"/>
+  <line x1="48" y1="142" x2="1032" y2="142" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="1.5"/>
+  <line x1="48" y1="938" x2="1032" y2="938" stroke="#F5F5F4" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="84" y="104" fill="#E7E5E4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="24" letter-spacing="2.5">OFF THE CLOCK</text>
+  <text x="996" y="104" text-anchor="end" fill="#F54900" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="24" letter-spacing="2.5">06 / 06</text>
+  <rect x="196" y="248" width="292" height="584" rx="6" fill="#1C1917" fill-opacity="0.45"/>
+  <rect x="524" y="248" width="360" height="274" rx="6" fill="#F5F5F4" fill-opacity="0.12"/>
+  <rect x="524" y="558" width="360" height="274" rx="6" fill="#F54900"/>
+  <text x="704" y="710" text-anchor="middle" fill="#F5F5F4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="52" font-weight="600" letter-spacing="-1">HANOI</text>
+  <text x="342" y="558" text-anchor="middle" fill="#F5F5F4" fill-opacity="0.72" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="30" letter-spacing="2">GMT+7</text>
+  <text x="84" y="998" fill="#D6D3D1" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="22" letter-spacing="2">FRAME 06 · CITY</text>
+  <text x="996" y="998" text-anchor="end" fill="#F5F5F4" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, monospace" font-size="22" letter-spacing="2">1:1</text>
+</svg>

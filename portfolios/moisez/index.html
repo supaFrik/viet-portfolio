@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="en" class="is-first-view" data-site-root="">
+  <head>
+    <meta charset="utf-8" />
+    <title>supaFrikyy | Web Designer &amp; Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Vxet Trxnh (supaFrikyy), a web designer and developer based in Hanoi building online stores, web apps, and portfolios."
+    />
+    <meta name="author" content="Vxet Trxnh" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta name="theme-color" content="#f5f5f4" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="fonts/SaansVF.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/officecodepro-regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      try {
+        if (!sessionStorage.getItem("supafrikyy-intro")) {
+          document.documentElement.setAttribute("data-intro", "");
+          document.querySelector('meta[name="theme-color"]').content = "#f54900";
+        }
+      } catch (e) {}
+    </script>
+    <link href="css/site.css" rel="stylesheet" />
+    <link href="css/prototype-overlay.css" rel="stylesheet" />
+    <script type="text/javascript">
+      !(function (o, c) {
+        var n = c.documentElement,
+          t = " w-mod-";
+        ((n.className += t + "js"),
+          ("ontouchstart" in o ||
+            (o.DocumentTouch && c instanceof DocumentTouch)) &&
+            (n.className += t + "touch"));
+      })(window, document);
+    </script>
+    <script defer src="js/underlines-data.js"></script>
+    <script defer src="js/prototype-preview.js"></script>
+    <script defer src="js/vendor.js"></script>
+    <script defer src="js/site.js"></script>
+  </head>
+  <body data-barba="wrapper" class="body">
+    <div class="intro" data-intro-layer="" aria-hidden="true">
+      <div class="intro__cols">
+        <i data-intro-col=""></i><i data-intro-col=""></i
+        ><i data-intro-col=""></i><i data-intro-col=""></i
+        ><i data-intro-col=""></i><i data-intro-col=""></i
+        ><i data-intro-col=""></i><i data-intro-col=""></i
+        ><i data-intro-col=""></i><i data-intro-col=""></i
+        ><i data-intro-col=""></i><i data-intro-col=""></i
+        ><i data-intro-col=""></i><i data-intro-col=""></i>
+      </div>
+      <div class="intro__shadow" data-intro-shadow=""></div>
+      <div class="intro__ball" data-intro-ball="">
+        <img
+          src="images/shapes/black_big_shape.svg"
+          alt=""
+          width="256"
+          height="256"
+        />
+      </div>
+    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div
+      data-animation="default"
+      data-collapse="medium"
+      data-duration="400"
+      data-easing="ease"
+      data-easing2="ease"
+      role="banner"
+      class="navbar w-nav"
+    >
+      <div class="underlay-nav">
+        <header class="underlay-nav__header">
+          <div class="underlay-nav__bar">
+            <div data-header-bar="" class="underlay-nav__container nav-menu">
+              <a
+                href="./index.html"
+                aria-current="page"
+                aria-label="supaFrikyy, home"
+                class="brand-2 w-nav-brand w--current"
+                ><span class="brand-wordmark"
+                  >supaFrikyy<span
+                    class="brand-wordmark__dot"
+                    aria-hidden="true"
+                  ></span></span
+              ></a>
+              <div class="nav_text desktop">
+                based in Hanoi<br />working globally (<span data-clock=""
+                  >--:--</span
+                >
+                GMT+7)
+              </div>
+              <div class="status-badge desktop">
+                <div class="led is-available" data-status-led=""></div>
+                <div class="nav_text" data-status-label="">Available</div>
+              </div>
+              <script>
+                try {
+                  var now = new Date();
+                  var t = new Intl.DateTimeFormat("en-GB", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: false,
+                    timeZone: "Asia/Ho_Chi_Minh"
+                  }).format(now);
+                  var hr =
+                    parseInt(
+                      new Intl.DateTimeFormat("en-GB", {
+                        hour: "2-digit",
+                        hour12: false,
+                        timeZone: "Asia/Ho_Chi_Minh"
+                      }).format(now),
+                      10
+                    ) % 24;
+                  var isAvail = hr >= 8 && hr < 21;
+                  document.querySelectorAll("[data-clock]").forEach(function (e) {
+                    e.textContent = t;
+                  });
+                  document
+                    .querySelectorAll("[data-status-led]")
+                    .forEach(function (e) {
+                      e.classList.toggle("is-available", isAvail);
+                      e.classList.toggle("is-unavailable", !isAvail);
+                    });
+                  document
+                    .querySelectorAll("[data-status-label]")
+                    .forEach(function (e) {
+                      e.textContent = isAvail ? "Available" : "Unavailable";
+                    });
+                } catch (e) {}
+              </script>
+              <button
+                data-underlay-nav-toggle=""
+                aria-expanded="false"
+                aria-label="open menu"
+                class="underlay-nav__toggle"
+              >
+                <span class="underlay-nav__toggle-text nav_text"
+                  ><span class="underlay-nav__toggle-label">Menu</span
+                  ><span class="underlay-nav__toggle-label">Close</span></span
+                ><span class="underlay-nav__toggle-icon"
+                  ><span class="underlay-nav__toggle-bar"></span
+                  ><span class="underlay-nav__toggle-bar"></span
+                ></span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <nav class="menu" data-menu aria-label="Menu" hidden>
+          <div class="menu__band" aria-hidden="true"></div>
+          <div class="menu__cols" data-menu-cols aria-hidden="true"></div>
+          <div class="menu__in">
+            <ul class="menu__list" role="list">
+              <li class="menu__row" data-menu-row>
+                <a class="menu__link" href="./index.html" data-menu-link
+                  ><span class="menu__word"
+                    ><span class="menu__mask"
+                      ><span class="menu__stroke" aria-hidden="true"></span
+                      ><span class="menu__text" data-underline-src="10"
+                        >Home</span
+                      ></span
+                    ></span
+                  ></a
+                >
+              </li>
+              <li class="menu__row" data-menu-row>
+                <a class="menu__link" href="work/index.html" data-menu-link
+                  ><span class="menu__word"
+                    ><span class="menu__mask"
+                      ><span class="menu__stroke" aria-hidden="true"></span
+                      ><span class="menu__text" data-underline-src="02"
+                        >Work</span
+                      ></span
+                    ></span
+                  ></a
+                >
+              </li>
+              <li class="menu__row" data-menu-row>
+                <a class="menu__link" href="about/index.html" data-menu-link
+                  ><span class="menu__word"
+                    ><span class="menu__mask"
+                      ><span class="menu__stroke" aria-hidden="true"></span
+                      ><span class="menu__text" data-underline-src="07"
+                        >About</span
+                      ></span
+                    ></span
+                  ></a
+                >
+              </li>
+              <li class="menu__row" data-menu-row>
+                <a class="menu__link" href="contact/index.html" data-menu-link
+                  ><span class="menu__word"
+                    ><span class="menu__mask"
+                      ><span class="menu__stroke" aria-hidden="true"></span
+                      ><span class="menu__text" data-underline-src="01"
+                        >Contact</span
+                      ></span
+                    ></span
+                  ></a
+                >
+              </li>
+            </ul>
+            <div class="menu__meta" data-menu-meta>
+              <dl class="menu__facts">
+                <div>
+                  <dt class="home-label">Write to</dt>
+                  <dd>
+                    <a href="mailto:tqv2005tc@gmail.com" data-underline-link
+                      >tqv2005tc@gmail.com</a
+                    >
+                  </dd>
+                </div>
+                <div>
+                  <dt class="home-label">Socials</dt>
+                  <dd class="menu__socials">
+                    <a
+                      href="https://www.instagram.com/v_zzz1et7/"
+                      target="_blank"
+                      rel="noopener"
+                      data-underline-link
+                      >Instagram</a
+                    ><a
+                      href="https://www.linkedin.com/in/vi%E1%BB%87t-tr%E1%BB%8Bnh-undefined-a696862aa/"
+                      target="_blank"
+                      rel="noopener"
+                      data-underline-link
+                      >LinkedIn</a
+                    ><a
+                      href="https://www.facebook.com/viet.trinh.932193/"
+                      target="_blank"
+                      rel="noopener"
+                      data-underline-link
+                      >Facebook</a
+                    ><a
+                      href="https://github.com/supaFrik"
+                      target="_blank"
+                      rel="noopener"
+                      data-underline-link
+                      >GitHub</a
+                    >
+                  </dd>
+                </div>
+              </dl>
+              <p class="menu__copy home-label">
+                © 2026 Vxet Trxnh. All rights reserved.
+              </p>
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="progressive-blur" data-bottom-blur="" aria-hidden="true">
+        <div class="progressive-blur__layer is--1"></div>
+        <div class="progressive-blur__layer is--2"></div>
+        <div class="progressive-blur__layer is--3"></div>
+        <div class="progressive-blur__layer is--4"></div>
+        <div class="progressive-blur__layer is--5"></div>
+      </div>
+    </div>
+    <div data-grain-animate="true" class="grain"></div>
+    <main
+      id="main"
+      tabindex="-1"
+      data-main=""
+      data-barba="container"
+      data-barba-namespace="home"
+      class="main"
+    >
+      <div class="home">
+        <section
+          class="home-section home-hero"
+          id="hero"
+          data-home-hero=""
+          aria-label="Introduction"
+        >
+          <div class="home-grid">
+            <h1
+              class="home-hero__title"
+              aria-label="PLAN. DESIGN. SHIP RIGHT."
+              data-motion="hero"
+            >
+              <span class="home-hero__line" data-line="" data-spec=""
+                ><span class="home-word"><span>PLAN.</span></span>
+                <a
+                  class="home-slot"
+                  href="work/vietwear/index.html"
+                  data-tone="#1c1917"
+                  data-slot="store"
+                  data-hover-case=""
+                  aria-label="Open VietWear project preview"
+                  ><span
+                    class="home-ph home-ph--img"
+                    data-surface="screen"
+                    data-form="web"
+                    data-project="vietwear"
+                    data-href="work/vietwear/index.html"
+                    style="--tone: #1c1917"
+                    ><img
+                      src="images/work/vietwear/vietwear-01-storefront.png"
+                      width="1600"
+                      height="1200"
+                      alt=""
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span
+                    class="home-ph home-ph--img"
+                    data-surface="screen"
+                    data-form="web"
+                    data-project="mini-leetcode"
+                    data-href="work/mini-leetcode/index.html"
+                    style="--tone: #18181b"
+                    ><img
+                      src="images/work/mini-leetcode/mini-leetcode-01-workspace.png"
+                      width="1600"
+                      height="1200"
+                      alt=""
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span
+                    class="home-ph home-ph--img"
+                    data-surface="screen"
+                    data-form="web"
+                    data-project="portfolio"
+                    data-href="work/portfolio/index.html"
+                    style="--tone: #292524"
+                    ><img
+                      src="images/work/portfolio/portfolio-01-home.png"
+                      width="1600"
+                      height="1200"
+                      alt=""
+                      loading="lazy"
+                      decoding="async" /></span></a
+              ></span>
+              <span class="home-hero__line home-hero__line--indent" data-line=""
+                ><a
+                  class="home-slot"
+                  href="work/mini-leetcode/index.html"
+                  data-tone="#18181b"
+                  data-slot="app"
+                  data-hover-case=""
+                  aria-label="Open Mini LeetCode project preview"
+                  ><span
+                    class="home-ph home-ph--img"
+                    data-surface="screen"
+                    data-form="web"
+                    data-project="mini-leetcode"
+                    data-href="work/mini-leetcode/index.html"
+                    style="--tone: #18181b"
+                    ><img
+                      src="images/work/mini-leetcode/mini-leetcode-01-workspace.png"
+                      width="1600"
+                      height="1200"
+                      alt=""
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span
+                    class="home-ph home-ph--img"
+                    data-surface="screen"
+                    data-form="web"
+                    data-project="portfolio"
+                    data-href="work/portfolio/index.html"
+                    style="--tone: #292524"
+                    ><img
+                      src="images/work/portfolio/portfolio-02-work-preview.png"
+                      width="1600"
+                      height="1200"
+                      alt=""
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span
+                    class="home-ph home-ph--img"
+                    data-surface="screen"
+                    data-form="web"
+                    data-project="vietwear"
+                    data-href="work/vietwear/index.html"
+                    style="--tone: #1c1917"
+                    ><img
+                      src="images/work/vietwear/vietwear-02-product.png"
+                      width="1600"
+                      height="1200"
+                      alt=""
+                      loading="lazy"
+                      decoding="async" /></span
+                ></a>
+                <span class="home-word"><span>DESIGN.</span></span></span
+              >
+              <span class="home-hero__line" data-line=""
+                ><span class="home-mark"
+                  ><span class="home-word"><span>SHIP RIGHT.</span></span
+                  ><svg
+                    class="mz-underline"
+                    data-underline="03"
+                    viewBox="-2 -2 669.04 44.75"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M220.475 3.59932C147.138 2.75499 73.5014 5.84061 2.51671 18.7972C1.25022 19.0274 0.724462 19.4803 0.62084 19.5839C0.0144608 20.198 -0.0508949 20.8504 0.0258619 21.3877C0.071916 21.7139 0.382916 23.0917 2.08308 23.2337C3.25746 23.3296 11.5931 22.658 14.8092 22.4853C29.9495 21.6755 45.0593 20.5204 60.1612 19.1848C94.4024 16.1682 128.597 13.5585 162.892 11.1829C182.147 9.84733 201.409 8.74199 220.66 7.83626C266.971 8.3774 313.167 10.4882 358.5 12.6681C340.481 13.7773 323.925 14.9018 310.197 15.6309C287.047 16.8591 263.939 18.3097 240.835 20.221C228.965 21.1996 217.11 22.2628 205.262 23.5177C203.95 23.6597 200.96 23.8055 199.513 23.9782C198.899 24.0473 198.454 24.1586 198.254 24.2354C197.003 24.719 196.846 25.7091 196.831 26.208C196.823 26.5112 196.926 28.1653 199.037 28.4877C297.182 43.6165 399.576 26.0161 498.074 40.7228C499.229 40.8955 500.312 40.0972 500.484 38.9381C500.657 37.783 499.859 36.7007 498.7 36.528C405.932 22.6772 309.705 37.4874 216.818 26.6148C224.935 25.8281 233.056 25.1181 241.184 24.4465C264.246 22.539 287.311 21.0922 310.423 19.8641C333.68 18.6321 365.12 16.2258 398.029 14.7099C426.272 16.2834 454.499 18.0488 482.746 19.5455C494.662 20.1749 506.583 20.6969 518.495 21.3378C523.393 21.5988 535.992 22.6926 537.819 22.2857C539.239 21.9672 539.58 20.9502 539.665 20.4398C539.753 19.8871 539.699 19.2001 539.055 18.5439C538.855 18.3366 538.257 17.9068 537.028 17.5537C503.812 8.03969 449.422 8.18936 398.482 10.4882C387.525 9.87417 376.568 9.29082 365.607 8.76504C340.516 7.55612 315.147 6.34334 289.633 5.38772C361.535 3.6108 433.472 4.12125 505.427 5.40693C535.639 5.94806 617.074 9.21024 649.147 12.0925C648.756 12.4954 648.525 13.0558 648.552 13.666C648.606 14.8327 649.6 15.7384 650.77 15.6847C657.387 15.3777 661.213 14.9862 662.729 14.5832C663.673 14.3338 664.188 13.9346 664.425 13.6737C665.009 13.0442 665.116 12.3688 665.001 11.7278C664.928 11.3287 664.748 10.8912 664.333 10.4882C664.057 10.2119 663.382 9.78976 662.23 9.50192C649.623 6.3664 541.476 1.81085 505.504 1.16609C410.445 -0.530234 315.424 -0.875606 220.475 3.59932ZM511.315 16.717C492.74 14.1956 470.964 13.309 448.248 13.3666C459.819 14.0382 471.394 14.6945 482.972 15.3086C492.417 15.8113 501.866 16.2411 511.315 16.717ZM132.865 9.07593C108.495 10.872 84.1514 12.814 59.7888 14.9632C56.9757 15.2088 54.1664 15.4506 51.3532 15.6885C78.2949 12.388 105.517 10.2887 132.865 9.07593Z"
+                    ></path></svg
+                ></span>
+                <a
+                  class="home-slot"
+                  href="work/portfolio/index.html"
+                  data-tone="#292524"
+                  data-slot="site"
+                  data-hover-case=""
+                  aria-label="Open Portfolio project preview"
+                  ><span
+                    class="home-ph home-ph--img"
+                    data-surface="screen"
+                    data-form="web"
+                    data-project="portfolio"
+                    data-href="work/portfolio/index.html"
+                    style="--tone: #292524"
+                    ><img
+                      src="images/work/portfolio/portfolio-01-home.png"
+                      width="1600"
+                      height="1200"
+                      alt=""
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span
+                    class="home-ph home-ph--img"
+                    data-surface="screen"
+                    data-form="web"
+                    data-project="vietwear"
+                    data-href="work/vietwear/index.html"
+                    style="--tone: #1c1917"
+                    ><img
+                      src="images/work/vietwear/vietwear-05-admin.png"
+                      width="1600"
+                      height="1200"
+                      alt=""
+                      loading="lazy"
+                      decoding="async" /></span
+                  ><span
+                    class="home-ph home-ph--img"
+                    data-surface="screen"
+                    data-form="web"
+                    data-project="mini-leetcode"
+                    data-href="work/mini-leetcode/index.html"
+                    style="--tone: #18181b"
+                    ><img
+                      src="images/work/mini-leetcode/mini-leetcode-03-study-plan.png"
+                      width="1600"
+                      height="1200"
+                      alt=""
+                      loading="lazy"
+                      decoding="async" /></span></a
+              ></span>
+            </h1>
+          </div>
+          <div class="home-grid home-hero__sub">
+            <p class="home-label home-hero__cue" data-hero-cue="">
+              <i aria-hidden="true"></i>Scroll.
+            </p>
+            <p
+              class="home-body-l home-hero__lead"
+              data-spec=""
+              data-hero-lead=""
+              data-lcp=""
+            >
+              I design systems and build websites that work well. I care about
+              how they work and why they matter.
+            </p>
+          </div>
+        </section>
+
+        <section class="home-section home-hello" id="hello" aria-label="Hello">
+          <div class="home-grid home-hello__top">
+            <p class="home-label home-hello__label">
+              <span class="home-label__num" aria-hidden="true">01</span>Hello
+            </p>
+            <p
+              class="home-statement home-hello__lead"
+              data-reveal=""
+              data-spec=""
+            >
+              Most good products start with a simple idea and become something
+              people use.
+            </p>
+          </div>
+          <div
+            class="home-hello__stage"
+            data-hello-line=""
+            data-frame="Drawing / one line / 12 cols"
+            aria-hidden="true"
+          >
+            <svg class="home-hello__svg" focusable="false">
+              <defs>
+                <linearGradient
+                  id="hello-line-ink"
+                  gradientUnits="userSpaceOnUse"
+                  data-hello-ink=""
+                >
+                  <stop
+                    class="home-hello__ink home-hello__ink--graphite"
+                    offset="0"
+                  ></stop>
+                  <stop
+                    class="home-hello__ink home-hello__ink--mid"
+                    offset="0.55"
+                  ></stop>
+                  <stop
+                    class="home-hello__ink home-hello__ink--ink"
+                    offset="1"
+                  ></stop>
+                </linearGradient>
+              </defs>
+              <path class="home-hello__screen" data-hello-screen=""></path>
+              <path class="home-hello__path" data-hello-path=""></path>
+              <circle
+                class="home-hello__tip"
+                data-hello-tip=""
+                r="3.5"
+              ></circle>
+            </svg>
+            <span class="home-label home-hello__tag" data-hello-tag=""
+              >An idea on paper</span
+            >
+            <span class="home-label home-hello__tag" data-hello-tag=""
+              >A store you can shop</span
+            >
+            <span class="home-label home-hello__tag" data-hello-tag=""
+              >A page on your screen</span
+            >
+          </div>
+          <p class="u-sr">
+            An idea on paper, a store you can shop, a page on your screen.
+          </p>
+          <div class="home-grid home-hello__bottom">
+            <p class="home-hello__text" data-reveal="" data-spec="">
+              I'm Vxet Trxnh (Trinh Quoc Viet), a web designer and developer
+              based in Hanoi. I build online stores, web apps, and portfolios
+              from layout to launch.
+            </p>
+            <p class="home-hello__text home-hello__text--muted" data-reveal="">
+              I like working on the parts that make a site quick to use and easy
+              for the owner to run.
+            </p>
+          </div>
+        </section>
+
+        <section
+          class="home-section home-work"
+          id="work"
+          data-header-offset=""
+          aria-label="Selected Work"
+        >
+          <div class="home-grid home-work__head">
+            <p class="home-label home-work__label">
+              <span class="home-label__num" aria-hidden="true">02</span>Selected
+              Work
+            </p>
+          </div>
+          <div class="home-stack" data-work-stack="">
+            <a
+              class="home-card"
+              href="work/vietwear/index.html"
+              data-tone="#1c1917"
+              data-work-card="vietwear"
+              data-hover-case=""
+              data-motion="hero"
+            >
+              <div class="home-card__band">
+                <h2
+                  class="home-statement home-card__name"
+                  id="card-vietwear-name"
+                >
+                  <span>VietWear</span>
+                </h2>
+                <p class="home-card__line" id="card-vietwear-line">
+                  <span
+                    >An online sneaker store built for quick browsing, checkout,
+                    and order tracking.</span
+                  >
+                </p>
+              </div>
+              <p class="home-card__line home-card__line--below">
+                An online sneaker store built for quick browsing, checkout, and
+                order tracking.
+              </p>
+              <div
+                class="home-card__image"
+                data-frame="Web / 1440 / Storefront &amp; Admin"
+              >
+                <img
+                  src="images/work/vietwear/vietwear-01-storefront.png"
+                  width="1600"
+                  height="1200"
+                  alt="VietWear storefront homepage"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </a>
+            <a
+              class="home-card"
+              href="work/mini-leetcode/index.html"
+              data-tone="#18181b"
+              data-work-card="mini-leetcode"
+              data-hover-case=""
+              data-motion="hero"
+            >
+              <div class="home-card__band">
+                <h2
+                  class="home-statement home-card__name"
+                  id="card-mini-leetcode-name"
+                >
+                  <span>Mini LeetCode</span>
+                </h2>
+                <p class="home-card__line" id="card-mini-leetcode-line">
+                  <span
+                    >A practice site where students write code in the browser
+                    and see results right away.</span
+                  >
+                </p>
+              </div>
+              <p class="home-card__line home-card__line--below">
+                A practice site where students write code in the browser and see
+                results right away.
+              </p>
+              <div
+                class="home-card__image"
+                data-frame="Web / 1440 / Learning App"
+              >
+                <img
+                  src="images/work/mini-leetcode/mini-leetcode-01-workspace.png"
+                  width="1600"
+                  height="1200"
+                  alt="Mini LeetCode practice workspace"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </a>
+            <a
+              class="home-card"
+              href="work/portfolio/index.html"
+              data-tone="#292524"
+              data-work-card="portfolio"
+              data-hover-case=""
+              data-motion="hero"
+            >
+              <div class="home-card__band">
+                <h2
+                  class="home-statement home-card__name"
+                  id="card-portfolio-name"
+                >
+                  <span>Portfolio</span>
+                </h2>
+                <p class="home-card__line" id="card-portfolio-line">
+                  <span
+                    >A personal site with quick project previews and a simple
+                    contact brief.</span
+                  >
+                </p>
+              </div>
+              <p class="home-card__line home-card__line--below">
+                A personal site with quick project previews and a simple contact
+                brief.
+              </p>
+              <div
+                class="home-card__image"
+                data-frame="Web / 1440 / 4-Page Site"
+              >
+                <img
+                  src="images/work/portfolio/portfolio-01-home.png"
+                  width="1600"
+                  height="1200"
+                  alt="Portfolio homepage"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </a>
+          </div>
+          <div class="home-grid home-work__end">
+            <a class="home-all" href="work/index.html"
+              ><span>See all projects</span
+              ><span class="home-all__arrow" aria-hidden="true">→</span></a
+            >
+          </div>
+        </section>
+
+        <section
+          class="home-section home-details"
+          id="details"
+          data-surface="dark"
+          data-kern=""
+          data-sys-lines-host=""
+          aria-label="The boring part"
+        >
+          <div class="home-grid home-details__top">
+            <p class="home-label home-details__label">
+              <span class="home-label__num" aria-hidden="true">03</span>The
+              boring part
+            </p>
+            <p class="home-statement home-details__a" data-spec="">
+              I sweat the
+            </p>
+          </div>
+          <div class="home-details__wrap">
+            <div
+              class="home-kern__guides"
+              data-kern-guides=""
+              aria-hidden="true"
+            ></div>
+            <p class="home-details__word" data-kern-word="">details</p>
+          </div>
+          <div class="home-grid home-details__bottom">
+            <div class="home-details__action">
+              <div class="home-details__say" data-kern-say="">
+                <p
+                  class="home-label home-details__msg"
+                  aria-live="polite"
+                  data-kern-msg=""
+                >
+                  Your turn. Drag a letter.
+                </p>
+                <p class="home-details__tools">
+                  <button
+                    class="home-label home-details__back"
+                    type="button"
+                    data-kern-mess=""
+                  >
+                    Mess it up</button
+                  ><button
+                    class="home-label home-details__back"
+                    type="button"
+                    data-kern-back=""
+                    hidden
+                  >
+                    Put it back
+                  </button>
+                </p>
+              </div>
+              <button
+                class="home-label line-btn home-details__btn"
+                type="button"
+                data-system-btn=""
+              >
+                <span>Show me the workings</span>
+              </button>
+            </div>
+            <p class="home-statement home-details__b">so you don't have to.</p>
+          </div>
+        </section>
+      </div>
+
+      <div data-footer-parallax="" class="footer">
+        <footer data-footer-parallax-inner="" class="animated-footer">
+          <div class="footer-top">
+            <a class="footer-talk" href="contact/index.html" data-footer-talk=""
+              ><span class="footer-talk__mark"
+                ><span class="footer-talk__word">Let's talk</span
+                ><span
+                  class="footer-talk__line"
+                  data-footer-talk-line=""
+                ></span></span
+              ><span class="footer-talk__arrow" aria-hidden="true">→</span></a
+            >
+            <a
+              class="footer-link"
+              href="mailto:tqv2005tc@gmail.com"
+              data-underline-link=""
+              >tqv2005tc@gmail.com</a
+            >
+            <a
+              class="footer-link"
+              href="https://www.instagram.com/v_zzz1et7/"
+              target="_blank"
+              rel="noopener"
+              data-underline-link=""
+              >Instagram</a
+            >
+            <a
+              class="footer-link"
+              href="https://www.linkedin.com/in/vi%E1%BB%87t-tr%E1%BB%8Bnh-undefined-a696862aa/"
+              target="_blank"
+              rel="noopener"
+              data-underline-link=""
+              >LinkedIn</a
+            >
+            <a
+              class="footer-link"
+              href="https://www.facebook.com/viet.trinh.932193/"
+              target="_blank"
+              rel="noopener"
+              data-underline-link=""
+              >Facebook</a
+            >
+            <a
+              class="footer-link"
+              href="https://github.com/supaFrik"
+              target="_blank"
+              rel="noopener"
+              data-underline-link=""
+              >GitHub</a
+            >
+          </div>
+          <section class="section-resource">
+            <div class="container build_wrapper">
+              <div class="div-block-5">
+                <p class="ready_heading mobile">SAY HI.</p>
+                <p class="ready_heading mobile">SHARE THE IDEA.</p>
+                <p class="ready_heading mobile">I'LL BUILD AND SHIP IT.</p>
+              </div>
+            </div>
+            <div class="canvas-matter">
+              <div class="canvas-matter__before"></div>
+              <div id="canvas-target" class="canvas-matter__target"></div>
+            </div>
+          </section>
+          <div class="footer-base home-label">
+            <p class="footer-base__copy">
+              © 2026 Vxet Trxnh. All rights reserved.
+            </p>
+            <a class="footer-base__up" href="#main" data-back-top=""
+              >Back to the top <span aria-hidden="true">↑</span></a
+            >
+          </div>
+        </footer>
+        <div data-footer-parallax-dark="" class="footer-wrap__dark"></div>
+      </div>
+    </main>
+    <div
+      class="home case-overlay"
+      data-case=""
+      role="dialog"
+      aria-modal="true"
+      aria-label="Case study"
+      hidden
+    >
+      <div
+        class="case-overlay__cols"
+        data-case-cols=""
+        aria-hidden="true"
+      ></div>
+    </div>
+    <div class="hover-tag" data-hover-tag="" aria-hidden="true">
+      <span class="about-label">[ Open the case ]</span>
+    </div>
+    <div class="view-switch" role="group" aria-label="View" data-view-switch="">
+      <button
+        type="button"
+        class="view-switch__btn"
+        data-view-btn="design"
+        aria-pressed="true"
+        aria-label="Design view"
+        data-tip="Design"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="11" height="11" />
+          <circle class="view-switch__fill" cx="8" cy="8" r="2.6" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="view-switch__btn view-switch__btn--system"
+        data-view-btn="system"
+        aria-pressed="false"
+        aria-label="System view: the grid and the specs"
+        aria-keyshortcuts="S"
+        data-tip="System&nbsp;&nbsp;S"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="11" height="11" />
+          <path d="M6.17 2.5v11M9.83 2.5v11" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="view-switch__btn view-switch__btn--close"
+        data-view-close=""
+        aria-label="Hide the view switch"
+        data-tip="Hide"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
+        </svg>
+      </button>
+    </div>
+    <button
+      type="button"
+      class="view-restore"
+      data-view-restore=""
+      aria-label="Show the view switch"
+      hidden
+    >
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path
+          d="M1.5 8s2.4-4.2 6.5-4.2S14.5 8 14.5 8s-2.4 4.2-6.5 4.2S1.5 8 1.5 8z"
+        />
+        <circle cx="8" cy="8" r="1.9" />
+      </svg>
+    </button>
+    <div data-transition-wrap="" class="transition">
+      <div
+        class="transition__cols"
+        data-transition-cols=""
+        aria-hidden="true"
+      ></div>
+      <div class="transition__panels">
+        <div data-transition-column="" class="transition__panel min-w"></div>
+        <div data-transition-column="" class="transition__panel"></div>
+        <div data-transition-column="" class="transition__panel"></div>
+        <div data-transition-column="" class="transition__panel"></div>
+        <div data-transition-column="" class="transition__panel"></div>
+        <div data-transition-column="" class="transition__panel"></div>
+        <div data-transition-column="" class="transition__panel"></div>
+        <div data-transition-column="" class="transition__panel min-w"></div>
+      </div>
+      <div class="transition__lines">
+        <div class="transition__line is--first"></div>
+        <div class="transition__line"></div>
+        <div class="transition__line"></div>
+        <div class="transition__line"></div>
+        <div class="transition__line"></div>
+        <div class="transition__line"></div>
+        <div class="transition__line only_desktop"></div>
+        <div class="transition__line only_desktop"></div>
+        <div class="transition__line only_desktop"></div>
+        <div class="transition__line only_desktop"></div>
+        <div class="transition__line only_desktop"></div>
+        <div class="transition__line only_desktop"></div>
+      </div>
+    </div>
+    <div data-animated-grid="" class="animated-grid">
+      <div class="container-2 is--full-height">
+        <div class="animated-grid__row">
+          <div data-animated-grid-col="" class="animated-grid__col"></div>
+          <div data-animated-grid-col="" class="animated-grid__col"></div>
+          <div data-animated-grid-col="" class="animated-grid__col"></div>
+          <div data-animated-grid-col="" class="animated-grid__col"></div>
+          <div data-animated-grid-col="" class="animated-grid__col"></div>
+          <div data-animated-grid-col="" class="animated-grid__col"></div>
+          <div data-animated-grid-col="" class="animated-grid__col"></div>
+          <div data-animated-grid-col="" class="animated-grid__col"></div>
+          <div data-animated-grid-col="" class="animated-grid__col"></div>
+          <div data-animated-grid-col="" class="animated-grid__col"></div>
+          <div data-animated-grid-col="" class="animated-grid__col"></div>
+          <div data-animated-grid-col="" class="animated-grid__col"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,638 @@
+/* Standalone Portfolio Prototype Overlay — editorial design tokens */
+
+/* Typographic wordmark for supaFrikyy (adapts across light, dark, and open menu states) */
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  font-family: "Saans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.9375rem, 1.55em, 1.375rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--dark-brown, #1c1917);
+  white-space: nowrap;
+  transition: color 220ms ease-out;
+}
+
+.brand-wordmark__dot {
+  width: 0.34em;
+  height: 0.34em;
+  border-radius: 50%;
+  background-color: var(--main, #f54900);
+  flex: none;
+  transform: translateY(0.08em);
+}
+
+[data-header-bar] .is-menu-ink .brand-wordmark,
+[data-header-bar] > .is-on-dark .brand-wordmark,
+body[data-page-tone="dark"] [data-header-bar] .brand-wordmark {
+  color: var(--sand, #f5f5f4);
+}
+
+/* Auto-switching availability LED state (Unavailable between 21:00 and 07:59 GMT+7) */
+.led.is-unavailable {
+  --led-color: #a8a29e;
+  animation: none;
+}
+
+.led.is-unavailable:after {
+  animation: none;
+  opacity: 0;
+}
+
+.proto-panel {
+  position: absolute;
+  top: var(--proto-header-h, clamp(4.25rem, 6.5vw, 5.5rem));
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(1.25rem, 3vh, 2.25rem) clamp(1.25rem, 3.2vw, 3rem) clamp(3rem, 7vh, 5rem);
+  color: #f5f5f4;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.proto-panel.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.proto-panel__inner {
+  max-width: 78rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.proto-panel__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(245, 245, 244, 0.18);
+}
+
+.proto-panel__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "Office Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 244, 0.78);
+}
+
+.proto-panel__badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid rgba(245, 245, 244, 0.3);
+  border-radius: 2px;
+  color: #f5f5f4;
+}
+
+.proto-panel__close {
+  appearance: none;
+  background: transparent;
+  color: #f5f5f4;
+  border: 1px solid rgba(245, 245, 244, 0.32);
+  border-radius: 2px;
+  padding: 0.5rem 0.875rem;
+  font-family: "Office Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background-color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.proto-panel__close:hover,
+.proto-panel__close:focus-visible {
+  background-color: rgba(245, 245, 244, 0.12);
+  border-color: #f5f5f4;
+  outline: 2px solid #f5f5f4;
+  outline-offset: 2px;
+}
+
+.proto-panel__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: end;
+}
+
+.proto-panel__title {
+  margin: 0;
+  font-family: "Saans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  font-size: clamp(2.25rem, 5.2vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #f5f5f4;
+}
+
+.proto-panel__lead {
+  margin: 0;
+  font-family: "Saans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.0625rem, 1.45vw, 1.375rem);
+  line-height: 1.5;
+  color: rgba(245, 245, 244, 0.9);
+  max-width: 44ch;
+}
+
+.proto-panel__specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(245, 245, 244, 0.16);
+  border-bottom: 1px solid rgba(245, 245, 244, 0.16);
+  margin: 0;
+}
+
+.proto-panel__spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.proto-panel__spec-item--full {
+  grid-column: 1 / -1;
+  padding-top: 0.875rem;
+  border-top: 1px solid rgba(245, 245, 244, 0.12);
+}
+
+.proto-panel__spec-item--full dd {
+  max-width: 68ch;
+  line-height: 1.55;
+}
+
+.proto-panel__spec-item dt {
+  font-family: "Office Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 244, 0.65);
+}
+
+.proto-panel__spec-item dd {
+  margin: 0;
+  font-family: "Saans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.975rem;
+  line-height: 1.4;
+  color: #f5f5f4;
+}
+
+.proto-panel__gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: start;
+}
+
+.proto-panel__figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.proto-panel__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  background-color: rgba(28, 25, 23, 0.28);
+}
+
+.proto-panel__figure figcaption {
+  font-family: "Office Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 244, 0.72);
+}
+
+.proto-panel__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.proto-panel__row {
+  border-bottom: 1px solid rgba(245, 245, 244, 0.16);
+}
+
+.proto-panel__row-btn {
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: #f5f5f4;
+  padding: 1.125rem 0.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) auto;
+  gap: 1rem;
+  align-items: baseline;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms ease-out;
+}
+
+.proto-panel__row-btn:hover,
+.proto-panel__row-btn:focus-visible {
+  background-color: rgba(245, 245, 244, 0.08);
+  outline: 2px solid #f5f5f4;
+  outline-offset: -2px;
+}
+
+.proto-panel__row-name {
+  display: block;
+  font-family: "Saans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.proto-panel__row-desc {
+  display: block;
+  font-family: "Saans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: rgba(245, 245, 244, 0.8);
+}
+
+.proto-panel__row-spec {
+  display: block;
+  font-family: "Office Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 244, 0.72);
+  white-space: nowrap;
+}
+
+.proto-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(245, 245, 244, 0.16);
+}
+
+.proto-panel__note {
+  margin: 0;
+  font-family: "Office Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: rgba(245, 245, 244, 0.74);
+  max-width: 58ch;
+}
+
+.proto-panel__cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.proto-panel__btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.125rem;
+  border-radius: 2px;
+  font-family: "Office Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid rgba(245, 245, 244, 0.34);
+  background: transparent;
+  color: #f5f5f4;
+  transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.proto-panel__btn:hover,
+.proto-panel__btn:focus-visible {
+  background-color: rgba(245, 245, 244, 0.14);
+  border-color: #f5f5f4;
+  outline: 2px solid #f5f5f4;
+  outline-offset: 2px;
+}
+
+.proto-panel__btn--primary {
+  background-color: #f5f5f4;
+  color: #1c1917;
+  border-color: #f5f5f4;
+}
+
+.proto-panel__btn--primary:hover,
+.proto-panel__btn--primary:focus-visible {
+  background-color: #f54900;
+  border-color: #f54900;
+  color: #f5f5f4;
+}
+
+.proto-panel__contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.25rem;
+}
+
+.proto-panel__contact-card {
+  padding: 1.25rem;
+  border: 1px solid rgba(245, 245, 244, 0.18);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.proto-panel__contact-card h3 {
+  margin: 0;
+  font-family: "Office Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 244, 0.68);
+}
+
+.proto-panel__contact-card p {
+  margin: 0;
+  font-family: "Saans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  color: #f5f5f4;
+}
+
+.proto-panel__contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.proto-panel__contact-links a {
+  color: #f5f5f4;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-family: "Saans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1rem;
+}
+
+.proto-panel__contact-links a:hover,
+.proto-panel__contact-links a:focus-visible {
+  color: #f54900;
+  outline-offset: 3px;
+}
+
+@media screen and (max-width: 767px) {
+  .proto-panel__head {
+    grid-template-columns: 1fr;
+  }
+
+  .proto-panel__specs {
+    grid-template-columns: 1fr;
+  }
+
+  .proto-panel__row-btn {
+    grid-template-columns: 1fr;
+    gap: 0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proto-panel {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Portable offline-safe client SVG marks on About page */
+.about-logos__word--img {
+  background-color: transparent;
+  -webkit-mask: none;
+  mask: none;
+  height: auto;
+}
+
+/* Local prototype confirmation state on Contact page */
+.contact-proto__badge {
+  margin: 0;
+  justify-self: start;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid rgba(28, 25, 23, 0.24);
+  border-radius: 2px;
+  color: #1c1917;
+  background-color: rgba(28, 25, 23, 0.04);
+}
+
+.contact__done .contact__done-text {
+  max-width: 44ch;
+}
+
+.contact-proto__summary {
+  margin: 0;
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(28, 25, 23, 0.16);
+  border-bottom: 1px solid rgba(28, 25, 23, 0.16);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem 1.75rem;
+  max-width: 48rem;
+}
+
+.contact-proto__item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.contact-proto__item--full {
+  grid-column: 1 / -1;
+}
+
+.contact-proto__item dt {
+  font-family: "Office Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(28, 25, 23, 0.62);
+}
+
+.contact-proto__item dd {
+  margin: 0;
+  font-family: "Saans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #1c1917;
+  word-break: break-word;
+}
+
+.contact-proto__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem 1.125rem;
+}
+
+.contact-proto__btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 2px;
+  font-family: "Office Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid rgba(28, 25, 23, 0.34);
+  background: transparent;
+  color: #1c1917;
+  transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.contact-proto__btn:hover,
+.contact-proto__btn:focus-visible {
+  background-color: rgba(28, 25, 23, 0.08);
+  border-color: #1c1917;
+  outline: 2px solid #1c1917;
+  outline-offset: 2px;
+}
+
+.contact-proto__btn--primary {
+  background-color: #1c1917;
+  color: #f5f5f4;
+  border-color: #1c1917;
+}
+
+.contact-proto__btn--primary:hover,
+.contact-proto__btn--primary:focus-visible {
+  background-color: #f54900;
+  border-color: #f54900;
+  color: #f5f5f4;
+  outline-color: #f54900;
+}
+
+.contact-proto__reset {
+  margin-left: 0.25rem;
+}
+
+.contact-proto__status {
+  margin: 0;
+  min-height: 1.25em;
+  color: #f54900;
+}
+
+/* Homepage Hero Line 3 breathing room before column-11 thumbnail slot */
+.home {
+  --home-hero: min(18.2em, calc((88.5svh - var(--home-foot) - var(--home-header) - 5em) / 2.58));
+}
+
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .home {
+    --home-hero: min(12.5em, calc((88.5svh - var(--home-foot) - var(--home-header) - 5em) / 2.58));
+  }
+}
+
+/* Work Archive: match 4:3 intrinsic ratio of project mockups so sides are never cropped */
+.work-stage__frame {
+  aspect-ratio: 4 / 3;
+}
+
+.work-stage__frame > * {
+  object-fit: contain;
+}
+
+@media screen and (max-width: 767px) {
+  .work-row__pieces > * {
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+  }
+
+  /* Tighter footer banner rhythm across 480px-767px and narrow mobile */
+  .footer .ready_heading,
+  .footer .ready_heading.mobile {
+    margin-top: 0.25em;
+  }
+
+  .footer .ready_heading:first-child,
+  .footer .ready_heading.mobile:first-child {
+    margin-top: 0;
+  }
+}
+
+/* About page: wider portrait caption slot, principles hierarchy, capabilities table & AA contrast */
+@media screen and (min-width: 768px) {
+  .about-hero__caption {
+    grid-column: 6 / 10;
+  }
+}
+
+.about-facts__row--principle {
+  display: grid;
+  grid-template-columns: minmax(11em, 0.85fr) minmax(0, 1.45fr);
+  gap: 0.4em 1.5em;
+  align-items: baseline;
+}
+
+.about-facts__lead {
+  font-weight: 500;
+  color: var(--dark-brown, #1c1917);
+}
+
+.about-facts__desc {
+  color: #57534e;
+  line-height: 1.5;
+}
+
+.about-row__n {
+  opacity: 1;
+  color: #57534e;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .about-row:hover .about-row__n {
+    color: var(--dark-brown, #1c1917);
+  }
+}
+
+.about-block__list--capabilities .about-row {
+  grid-template-columns: minmax(11em, 0.9fr) minmax(0, 1.4fr);
+  gap: 0.45em 1.5em;
+  align-items: baseline;
+}
+
+.about-block__list--capabilities .about-row__n {
+  text-align: left;
+  line-height: 1.45;
+}
+
+@media screen and (max-width: 767px) {
+  .about-facts__row--principle,
+  .about-block__list--capabilities .about-row {
+    grid-template-columns: 1fr;
+    gap: 0.35em;
+  }
+}
