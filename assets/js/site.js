@@ -210,9 +210,13 @@
       var design = word.dataset.kind === 'design';
       effect.innerHTML = design
         ? '<i></i><i></i><i></i><i></i><small></small>'
-        : '<code><small>site.ts</small><em>build</em>(ui)</code>';
+        : '<code class="java-peek"><span><i>1</i><b>int</b> n = 3;</span><span><i>2</i>n *= n;</span><span><i>3</i><b>return</b> n;</span></code>';
       if (word.dataset.kind === 'flow') {
-        effect.innerHTML = '<span class="flow-chain"><span><small>01</small>Input</span><i></i><span><small>02</small>Model</span><i></i><span><small>03</small>Review</span></span>';
+        effect.innerHTML = '<svg class="workflow-peek" viewBox="0 0 300 86" aria-hidden="true">' +
+          '<g class="wires"><path d="M53 43H113"/><path d="M181 43C209 43 212 18 241 18"/><path d="M181 43C209 43 212 68 241 68"/></g>' +
+          '<g class="signal"><path pathLength="100" d="M53 43H113"/><path pathLength="100" d="M181 43C209 43 212 18 241 18"/><path pathLength="100" d="M181 43C209 43 212 68 241 68"/></g>' +
+          '<g class="nodes"><rect x="1" y="30" width="53" height="26"/><rect x="113" y="29" width="68" height="28"/><rect x="241" y="5" width="58" height="26"/><rect x="241" y="55" width="58" height="26"/></g>' +
+          '<g class="labels"><text x="27" y="46">Webhook</text><text x="147" y="46">AI Agent</text><text x="270" y="21">Notion</text><text x="270" y="71">Slack</text></g></svg>';
       }
       word.appendChild(effect);
       function show() {
@@ -220,6 +224,12 @@
           effect.querySelector('small').textContent = word.offsetWidth + ' \u00d7 ' + word.offsetHeight;
         }
         word.dataset.hot = '1';
+        if (!design) {
+          const peek = effect.firstElementChild;
+          peek.style.setProperty('--shift', '0px');
+          const box = peek.getBoundingClientRect();
+          peek.style.setProperty('--shift', Math.max(8 - box.left, Math.min(0, document.documentElement.clientWidth - 8 - box.right)) + 'px');
+        }
       }
       function hide() { word.dataset.hot = '0'; }
       word.addEventListener('pointerenter', show);
@@ -796,52 +806,76 @@
     const canvas = art.querySelector('canvas');
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
-    let waves = [];
-    let frame = 0;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let source, waves = [], frame = 0;
+
     function draw(now) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      waves = waves.filter(wave => motion.matches && now - wave.start < 800);
-      const box = art.getBoundingClientRect();
-      const bounds = image.getBoundingClientRect();
-      const fit = Math.max(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
-      const w = image.naturalWidth * fit;
-      const h = image.naturalHeight * fit;
-      const left = bounds.left - box.left + (bounds.width - w) / 2;
-      const top = bounds.top - box.top + (bounds.height - h) / 2;
+      waves = waves.filter(w => !reduced.matches && now - w.start < 900);
       for (const wave of waves) {
-        const t = Math.max(0, (now - wave.start) / 800);
-        const radius = 16 + 70 * t;
-        // Nested discs refract a small patch of the same crop as the underlying photo.
-        for (let r = radius; r > 1; r -= 3) {
-          const stretch = 1 + .13 * Math.sin((radius - r) / 8) * (1 - t) ** 2 * Math.min(1, (radius - r) / 10);
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(wave.x, wave.y, r, 0, 2 * Math.PI);
-          ctx.clip();
-          ctx.translate(wave.x, wave.y);
-          ctx.scale(stretch, stretch);
-          // Sample just the affected disc from the full-resolution photo.
-          const diameter = 2 * r / stretch;
-          ctx.drawImage(image,
-            (wave.x - left - diameter / 2) * image.naturalWidth / w,
-            (wave.y - top - diameter / 2) * image.naturalHeight / h,
-            diameter * image.naturalWidth / w, diameter * image.naturalHeight / h,
-            -diameter / 2, -diameter / 2, diameter, diameter);
-          ctx.restore();
+        const t = Math.max(0, (now - wave.start) / 900);
+        const radius = wave.reach * (.32 + .68 * t);
+        const left = Math.max(0, Math.floor(wave.x - radius));
+        const top = Math.max(0, Math.floor(wave.y - radius));
+        const right = Math.min(canvas.width, Math.ceil(wave.x + radius));
+        const bottom = Math.min(canvas.height, Math.ceil(wave.y + radius));
+        if (right <= left || bottom <= top) continue;
+        const patch = ctx.createImageData(right - left, bottom - top);
+        for (let y = top; y < bottom; y++) {
+          for (let x = left; x < right; x++) {
+            const dx = x - wave.x, dy = y - wave.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            if (distance >= radius) continue;
+            const depth = (radius - distance) / radius;
+            const bend = Math.sin((radius - distance) * .19) * Math.sin(depth * Math.PI) * (1 - t) * 9;
+            const offset = bend / Math.max(distance, 1);
+            const sx = Math.max(0, Math.min(canvas.width - 1, Math.round(x + dx * offset)));
+            const sy = Math.max(0, Math.min(canvas.height - 1, Math.round(y + dy * offset)));
+            const from = (sy * canvas.width + sx) * 4;
+            const to = ((y - top) * patch.width + x - left) * 4;
+            patch.data[to] = source[from];
+            patch.data[to + 1] = source[from + 1];
+            patch.data[to + 2] = source[from + 2];
+            patch.data[to + 3] = 255;
+          }
         }
+        // Composite transparent corners without erasing an earlier wave.
+        tile.width = patch.width;
+        tile.height = patch.height;
+        tileCtx.putImageData(patch, 0, 0);
+        ctx.drawImage(tile, left, top);
       }
       frame = waves.length ? requestAnimationFrame(draw) : 0;
     }
-    art.addEventListener('pointermove', event => {
-      if (!motion.matches || !image.naturalWidth) return;
+
+    const tile = document.createElement('canvas');
+    const tileCtx = tile.getContext('2d');
+    function disturb(event) {
+      if (reduced.matches || !image.naturalWidth) return;
       const now = performance.now();
-      if (waves.length && now - waves[waves.length - 1].start < 75) return;
+      const last = waves[waves.length - 1];
+      if (last && now - last.start < 65) return;
       const box = art.getBoundingClientRect();
-      if (canvas.width !== Math.round(box.width)) canvas.width = Math.round(box.width);
-      if (canvas.height !== Math.round(box.height)) canvas.height = Math.round(box.height);
-      waves = waves.slice(-2);
-      waves.push({x: event.clientX - box.left, y: event.clientY - box.top, start: now});
+      const width = Math.round(box.width), height = Math.round(box.height);
+      if (!width || !height) return;
+      if (!source || canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+        waves = [];
+        const bounds = image.getBoundingClientRect();
+        const fit = Math.max(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight);
+        const w = image.naturalWidth * fit, h = image.naturalHeight * fit;
+        ctx.drawImage(image, bounds.left - box.left + (bounds.width - w) / 2,
+          bounds.top - box.top + (bounds.height - h) / 2, w, h);
+        source = ctx.getImageData(0, 0, width, height).data;
+        ctx.clearRect(0, 0, width, height);
+      }
+      waves = waves.slice(-3);
+      waves.push({x:event.clientX - box.left, y:event.clientY - box.top,
+        reach:Math.min(105, width * .38), start:now});
       if (!frame) frame = requestAnimationFrame(draw);
-    });
+    }
+    art.addEventListener('pointerdown', disturb, {passive:true});
+    art.addEventListener('pointermove', disturb, {passive:true});
   });
 })();

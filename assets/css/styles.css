@@ -592,3 +592,40 @@ footer .actions .oi-btn:first-child {background:var(--oi-ink);color:var(--oi-bg)
 .viet-title .flow-chain > span {position:relative;padding:.15em .35em}
 .viet-title .flow-chain small {position:static;background:transparent;color:inherit;padding:0;font-size:.7em}
 @media (max-width:600px) {body:has(.viet-title) .profile-badge {display:none}}
+
+.meet.oi-page {grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,32px);align-items:stretch}
+.meet > div:first-child {display:flex;flex-direction:column}
+.meet .actions {margin-top:auto}
+.meet .current,.meet .ripple-portrait {aspect-ratio:4/5}
+.meet .ripple-portrait img,.current img {width:100%;height:100%;object-fit:cover;transform:none}
+.meet figure {position:relative}
+.meet figcaption {position:absolute;bottom:0;padding:1rem;color:white;background:linear-gradient(transparent,#121212c9);width:100%}
+body .actions .oi-btn[href*="subject=Arrange"] {display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 14px;border:0;border-radius:5px;background:white;color:#171513}
+.actions .oi-btn[href*="subject=Arrange"]::before {content:"";width:10px;height:10px;flex:none;border-radius:50%;background:#00bc36}
+.viet-title [data-kind]:is([data-kind=code],[data-kind=flow])[data-hot="1"] {z-index:3}
+.viet-title [data-kind=code] .word-effect,.viet-title [data-kind=flow] .word-effect {overflow:visible;container-type:normal}
+.viet-title .word-effect .java-peek,.workflow-peek {translate:var(--shift,0px) 0;justify-self:center;max-width:calc(100vw - 16px);border-radius:5px;background:#201e1b;color:#f7eddb;box-shadow:0 2px 12px #0004}
+.viet-title .word-effect .java-peek {display:grid;width:max-content;padding:5px 9px;font:500 clamp(10px,1vw,14px)/1.35 monospace;text-align:left;border:0}
+.java-peek span {display:block}
+.java-peek i {font-style:normal;color:#a1998f;margin-right:1em}
+.java-peek b {color:#91cbf5}
+.workflow-peek {display:block;width:clamp(215px,23vw,340px);padding:5px}
+.workflow-peek path {stroke:#58c994;fill:none;stroke-width:1.5}
+.workflow-peek .signal path {stroke:#aeffd1;stroke-width:3;stroke-dasharray:9 91}
+.workflow-peek rect {fill:#262c28;stroke:#41ab76;rx:4px}
+.workflow-peek text {font:600 10px system-ui;fill:#eef5ec;text-anchor:middle}
+@media(prefers-reduced-motion:no-preference) {
+  .viet-title [data-hot="1"] .java-peek {animation:none}
+  [data-hot="1"] .java-peek span {animation:type-line .26s steps(12) both}
+  [data-hot="1"] .java-peek span:nth-child(2) {animation-delay:.23s}
+  [data-hot="1"] .java-peek span:nth-child(3) {animation-delay:.46s}
+  [data-hot="1"] .workflow-peek .signal path {animation:send-signal 1.5s linear infinite}
+  [data-hot="1"] .workflow-peek .signal path:not(:first-child) {animation-delay:.55s}
+  @keyframes send-signal {from {stroke-dashoffset:9} to {stroke-dashoffset:-91}}
+}
+@media(max-width:760px) {
+  .meet.oi-page {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meet > div:first-child {grid-column:1/-1}
+  .meet figure {width:100%;max-width:none}
+}
+.viet-title [data-hot="0"] .word-effect {overflow:clip}.viet-title .word-effect {grid-template-columns:minmax(0,1fr)}
