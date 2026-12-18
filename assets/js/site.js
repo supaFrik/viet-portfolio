@@ -208,20 +208,39 @@
       effect.setAttribute('aria-hidden', 'true');
       effect.className = 'word-effect';
       var design = word.dataset.kind === 'design';
-      effect.innerHTML = design
-        ? '<i></i><i></i><i></i><i></i><small></small>'
-        : '<code class="java-peek"><span><i>1</i><b>int</b> n = 3;</span><span><i>2</i>n *= n;</span><span><i>3</i><b>return</b> n;</span></code>';
-      if (word.dataset.kind === 'flow') {
-        effect.innerHTML = '<svg class="workflow-peek" viewBox="0 0 300 86" aria-hidden="true">' +
-          '<g class="wires"><path d="M53 43H113"/><path d="M181 43C209 43 212 18 241 18"/><path d="M181 43C209 43 212 68 241 68"/></g>' +
-          '<g class="signal"><path pathLength="100" d="M53 43H113"/><path pathLength="100" d="M181 43C209 43 212 18 241 18"/><path pathLength="100" d="M181 43C209 43 212 68 241 68"/></g>' +
-          '<g class="nodes"><rect x="1" y="30" width="53" height="26"/><rect x="113" y="29" width="68" height="28"/><rect x="241" y="5" width="58" height="26"/><rect x="241" y="55" width="58" height="26"/></g>' +
-          '<g class="labels"><text x="27" y="46">Webhook</text><text x="147" y="46">AI Agent</text><text x="270" y="21">Notion</text><text x="270" y="71">Slack</text></g></svg>';
+      const template = document.getElementById('peek-' + word.dataset.kind);
+      if (!template) return;
+      effect.append(template.content.cloneNode(true));
+      if (word.dataset.kind !== 'code') {
+        effect.querySelectorAll('svg [class]').forEach(node => {
+          node.classList.add('HoverWord-module-scss-module__uiZ4-G__' + node.classList[0]);
+        });
+        if (design) {
+          const cursor = effect.querySelector('[data-live]');
+          word.addEventListener('pointermove', event => {
+            const box = word.getBoundingClientRect();
+            cursor.style.left = event.clientX - box.left + 'px';
+            cursor.style.top = event.clientY - box.top + 'px';
+          });
+        } else {
+          const prefix = word.closest('h1') ? 'hero-' : 'bio-';
+          effect.querySelectorAll('[id]').forEach(node => {
+            const id = node.id;
+            effect.querySelectorAll('[fill], [mask]').forEach(shape => {
+              for (const attr of ['fill', 'mask']) {
+                if (shape.getAttribute(attr) === 'url(#' + id + ')') {
+                  shape.setAttribute(attr, 'url(#' + prefix + id + ')');
+                }
+              }
+            });
+            node.id = prefix + id;
+          });
+        }
       }
       word.appendChild(effect);
       function show() {
         if (design) {
-          effect.querySelector('small').textContent = word.offsetWidth + ' \u00d7 ' + word.offsetHeight;
+          effect.querySelector('.figDimsText').textContent = word.offsetWidth + ' \u00d7 ' + word.offsetHeight;
         }
         word.dataset.hot = '1';
         if (!design) {
@@ -767,6 +786,21 @@
     initClocks();
     initContactPopover();
     initHoverWords();
+    const video = document.querySelector('.promo video');
+    if (video) {
+      const toggle = video.parentElement.querySelector('button');
+      function syncPlayback() {
+        toggle.textContent = video.paused ? 'Play' : 'Pause';
+        toggle.setAttribute('aria-label', toggle.textContent + ' showreel');
+      }
+      function play() {
+        video.play().catch(syncPlayback);
+      }
+      video.addEventListener('play', syncPlayback);
+      video.addEventListener('pause', syncPlayback);
+      toggle.addEventListener('click', () => video.paused ? play() : video.pause());
+      if (!prefersReducedMotion()) play();
+    }
     initCallDialog();
     initIndexLists();
     initWorkIndex();
