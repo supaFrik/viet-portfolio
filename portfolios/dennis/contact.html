@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact - Dennis Snellenberg</title>
+  <meta name="description" content="Let's start a project together. Reach out via email or hop on a call. I work with companies from all over the world from my office in the Netherlands." />
+
+  <link rel="preload" as="font" href="assets/fonts/NeueMontreal-Regular.otf" type="font/otf" crossorigin="anonymous" />
+  <link rel="stylesheet" href="assets/css/normalize.css" />
+  <link rel="stylesheet" href="assets/css/styleguide.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to inquiry form</a>
+
+  <!-- Single-Word Page Transition Curtain -->
+  <div class="loading-container" aria-hidden="true">
+    <div class="loading-screen">
+      <div class="rounded-div-wrap top">
+        <div class="rounded-div"></div>
+      </div>
+      <div class="loading-words">
+        <h2>Contact<span class="dot"></span></h2>
+        <h2 class="home-transition-word">Home<span class="dot"></span></h2>
+      </div>
+      <div class="rounded-div-wrap bottom">
+        <div class="rounded-div"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main is-preloading" id="contact">
+    <!-- Scroll-Activated Floating Magnetic Menu Button -->
+    <div class="btn btn-hamburger">
+      <button
+        type="button"
+        class="btn-click magnetic"
+        data-strength="50"
+        data-strength-text="25"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="fixed-nav"
+      >
+        <span class="btn-fill" aria-hidden="true"></span>
+        <span class="btn-text">
+          <span class="btn-bars" aria-hidden="true"></span>
+          <span class="btn-text-inner">Menu</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Elastic Curved Slide-Out Navigation Drawer -->
+    <div class="fixed-nav-back" aria-hidden="true"></div>
+    <nav id="fixed-nav" class="fixed-nav theme-dark" aria-label="Full navigation" aria-hidden="true">
+      <div class="fixed-nav-rounded-div" aria-hidden="true">
+        <div class="rounded-div-wrap">
+          <div class="rounded-div"></div>
+        </div>
+      </div>
+      <div class="fixed-nav-inner">
+        <div class="row nav-row">
+          <h5>Navigation</h5>
+          <div class="stripe"></div>
+          <ul class="links-wrap">
+            <li class="btn btn-link">
+              <a href="index.html" data-home-transition class="btn-click magnetic" data-strength="24" data-strength-text="12">
+                <span class="btn-text">
+                  <span class="btn-text-inner">Home</span>
+                </span>
+              </a>
+            </li>
+            <li class="btn btn-link">
+              <a href="work.html" class="btn-click magnetic" data-strength="24" data-strength-text="12">
+                <span class="btn-text">
+                  <span class="btn-text-inner">Work</span>
+                </span>
+              </a>
+            </li>
+            <li class="btn btn-link">
+              <a href="about.html" class="btn-click magnetic" data-strength="24" data-strength-text="12">
+                <span class="btn-text">
+                  <span class="btn-text-inner">About</span>
+                </span>
+              </a>
+            </li>
+            <li class="btn btn-link active">
+              <a href="#contact" data-scroll-top aria-current="page" class="btn-click magnetic" data-strength="24" data-strength-text="12">
+                <span class="btn-text">
+                  <span class="btn-text-inner">Contact</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="row social-row">
+          <div class="stripe"></div>
+          <div class="socials">
+            <h5>Socials</h5>
+            <ul>
+              <li class="btn btn-link btn-link-external">
+                <a href="https://www.awwwards.com/dennissnellenberg/" target="_blank" rel="noopener noreferrer" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                  <span class="btn-text">
+                    <span class="btn-text-inner">Awwwards</span>
+                  </span>
+                </a>
+              </li>
+              <li class="btn btn-link btn-link-external">
+                <a href="https://www.instagram.com/codebydennis/" target="_blank" rel="noopener noreferrer" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                  <span class="btn-text">
+                    <span class="btn-text-inner">Instagram</span>
+                  </span>
+                </a>
+              </li>
+              <li class="btn btn-link btn-link-external">
+                <a href="https://twitter.com/codebydennis" target="_blank" rel="noopener noreferrer" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                  <span class="btn-text">
+                    <span class="btn-text-inner">Twitter</span>
+                  </span>
+                </a>
+              </li>
+              <li class="btn btn-link btn-link-external">
+                <a href="https://www.linkedin.com/in/dennissnellenberg/" target="_blank" rel="noopener noreferrer" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                  <span class="btn-text">
+                    <span class="btn-text-inner">LinkedIn</span>
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="main-wrap">
+      <!-- Dark Editorial Contact Header, Interactive Form & Details Sidebar -->
+      <header class="section default-header contact-header theme-dark">
+        <div class="nav-bar">
+          <div class="credits-top">
+            <div class="btn btn-link btn-left-top">
+              <a href="index.html" data-home-transition class="btn-click magnetic" data-strength="20" data-strength-text="10" aria-label="Code by Dennis Snellenberg — Home">
+                <span class="btn-text">
+                  <span class="credit" aria-hidden="true"><span>©</span></span>
+                  <span class="cbd">
+                    <span class="code-by">Code by </span>
+                    <span class="dennis">
+                      <span class="dennis-span">Dennis</span>
+                      <span class="snellenberg">Snellenberg</span>
+                    </span>
+                  </span>
+                </span>
+              </a>
+            </div>
+          </div>
+          <nav aria-label="Primary navigation">
+            <ul class="links-wrap">
+              <li class="btn btn-link">
+                <a href="work.html" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                  <span class="btn-text">
+                    <span class="btn-text-inner">Work</span>
+                  </span>
+                </a>
+              </li>
+              <li class="btn btn-link">
+                <a href="about.html" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                  <span class="btn-text">
+                    <span class="btn-text-inner">About</span>
+                  </span>
+                </a>
+              </li>
+              <li class="btn btn-link active">
+                <a href="#contact" data-scroll-top aria-current="page" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                  <span class="btn-text">
+                    <span class="btn-text-inner">Contact</span>
+                  </span>
+                </a>
+              </li>
+              <li class="btn btn-link btn-menu">
+                <button type="button" class="btn-click magnetic" data-strength="20" data-strength-text="10" aria-expanded="false" aria-controls="fixed-nav">
+                  <span class="btn-text">
+                    <span class="btn-text-inner">Menu</span>
+                  </span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="container medium">
+          <!-- Headline, Portrait Avatar & Directional Arrow -->
+          <div class="row once-in">
+            <div class="flex-col">
+              <h1>
+                <span><span class="profile-picture" role="img" aria-label="Dennis Snellenberg avatar"></span> Let's start a </span>
+                <span>project together</span>
+              </h1>
+            </div>
+            <div class="flex-col">
+              <div class="profile-picture" role="img" aria-label="Dennis Snellenberg portrait"></div>
+              <div class="arrow" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+                  <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                    <g transform="translate(-1019, -279)" stroke="#FFFFFF" stroke-width="1.5">
+                      <g transform="translate(1026, 286) rotate(90) translate(-1026, -286) translate(1020, 280)">
+                        <polyline points="2.76923077 0 12 0 12 9.23076923"></polyline>
+                        <line x1="12" y1="0" x2="0" y2="12"></line>
+                      </g>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Project Inquiry Form + Contact Sidebar -->
+          <div class="row once-in once-in-secondary" id="main-content">
+            <div class="flex-col">
+              <form id="contactForm" class="form" method="post" action="#" novalidate aria-label="Project inquiry form">
+                <div class="website-field" aria-hidden="true">
+                  <label class="label" for="form-tel">Phone Number</label>
+                  <input class="field" type="text" id="form-tel" name="tel" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div id="formErrorSummary" class="alert-summary" role="alert" hidden></div>
+
+                <div class="form-col">
+                  <h5>01</h5>
+                  <label class="label" for="form-name">What's your name?</label>
+                  <input
+                    class="field"
+                    type="text"
+                    id="form-name"
+                    name="name"
+                    required
+                    autocomplete="name"
+                    placeholder="John Doe *"
+                    aria-describedby="error-name"
+                  />
+                  <div class="alert" id="error-name" role="alert" hidden></div>
+                </div>
+
+                <div class="form-col">
+                  <h5>02</h5>
+                  <label class="label" for="form-email">What's your email?</label>
+                  <input
+                    class="field"
+                    type="email"
+                    id="form-email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    placeholder="john@doe.com *"
+                    aria-describedby="error-email"
+                  />
+                  <div class="alert" id="error-email" role="alert" hidden></div>
+                </div>
+
+                <div class="form-col">
+                  <h5>03</h5>
+                  <label class="label" for="form-company">What's the name of your organization?</label>
+                  <input
+                    class="field"
+                    type="text"
+                    id="form-company"
+                    name="company"
+                    autocomplete="organization"
+                    placeholder="John &amp; Doe ®"
+                  />
+                </div>
+
+                <div class="form-col">
+                  <h5>04</h5>
+                  <label class="label" for="form-service">What services are you looking for?</label>
+                  <input
+                    class="field"
+                    type="text"
+                    id="form-service"
+                    name="service"
+                    placeholder="Web Design, Web Development ..."
+                  />
+                </div>
+
+                <div class="form-col">
+                  <h5>05</h5>
+                  <label class="label" for="form-message">Your message</label>
+                  <textarea
+                    class="field"
+                    id="form-message"
+                    name="message"
+                    rows="8"
+                    required
+                    placeholder="Hello Dennis, can you help me with ... *"
+                    aria-describedby="error-message"
+                  ></textarea>
+                  <div class="alert" id="error-message" role="alert" hidden></div>
+                </div>
+
+                <div class="btn-contact-send">
+                  <div class="btn btn-round">
+                    <button type="submit" class="btn-click magnetic" data-strength="100" data-strength-text="50">
+                      <span class="btn-fill" aria-hidden="true"></span>
+                      <span class="btn-text">
+                        <span class="btn-text-inner">Send it!</span>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Demo Prototype Submission Confirmation Summary -->
+              <section id="contactSuccess" class="contact-confirmation" role="status" aria-live="polite" hidden>
+                <span class="contact-confirmation-badge">
+                  <span class="contact-confirmation-dot" aria-hidden="true"></span>
+                  Demo Prototype Confirmation
+                </span>
+                <h2 id="contactSuccessTitle" tabindex="-1">Project brief ready</h2>
+                <p class="contact-confirmation-lead">
+                  Your inquiry details have been validated and formatted below. Open the pre-filled email draft to send it directly to Dennis, or edit and submit another brief.
+                </p>
+
+                <div class="contact-confirmation-summary">
+                  <div class="contact-summary-item">
+                    <span class="contact-summary-label">01 Name</span>
+                    <span class="contact-summary-value" id="summaryName"></span>
+                  </div>
+                  <div class="contact-summary-item">
+                    <span class="contact-summary-label">02 Email</span>
+                    <span class="contact-summary-value" id="summaryEmail"></span>
+                  </div>
+                  <div class="contact-summary-item">
+                    <span class="contact-summary-label">03 Organization</span>
+                    <span class="contact-summary-value" id="summaryCompany"></span>
+                  </div>
+                  <div class="contact-summary-item">
+                    <span class="contact-summary-label">04 Services</span>
+                    <span class="contact-summary-value" id="summaryService"></span>
+                  </div>
+                  <div class="contact-summary-item is-full">
+                    <span class="contact-summary-label">05 Message</span>
+                    <span class="contact-summary-value" id="summaryMessage"></span>
+                  </div>
+                </div>
+
+                <p class="contact-confirmation-notice">
+                  Prototype note: This standalone HTML build has no backend mail server, so no message was transmitted automatically. Use the button below to launch a pre-filled email to <strong>info@dennissnellenberg.com</strong>.
+                </p>
+
+                <div class="contact-confirmation-actions">
+                  <a id="contactMailtoLink" href="mailto:info@dennissnellenberg.com" class="proto-cta-primary">
+                    Open in Email App &#8599;
+                  </a>
+                  <button type="button" id="contactResetBtn" class="proto-cta-secondary">
+                    Send another inquiry
+                  </button>
+                </div>
+              </section>
+            </div>
+
+            <!-- Right Column: Contact Details, Business Details & Socials -->
+            <aside class="flex-col contact-sidebar" aria-label="Contact and business details">
+              <h5>Contact Details</h5>
+              <ul class="links-wrap">
+                <li class="btn btn-link btn-link-external">
+                  <a href="mailto:info@dennissnellenberg.com" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                    <span class="btn-text">
+                      <span class="btn-text-inner">info@dennissnellenberg.com</span>
+                    </span>
+                  </a>
+                </li>
+                <li class="btn btn-link btn-link-external">
+                  <a href="tel:+31627847430" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                    <span class="btn-text">
+                      <span class="btn-text-inner">+31 6 27 84 74 30</span>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+
+              <h5>Business Details</h5>
+              <ul class="links-wrap">
+                <li><p>Dennis Snellenberg B.V.</p></li>
+                <li><p>CoC: 92411711</p></li>
+                <li><p>VAT: NL866034080B01</p></li>
+                <li><p>Location: The Netherlands</p></li>
+              </ul>
+
+              <div class="contact-sidebar-socials">
+                <h5>Socials</h5>
+                <ul class="links-wrap">
+                  <li class="btn btn-link btn-link-external">
+                    <a href="https://www.awwwards.com/dennissnellenberg/" target="_blank" rel="noopener noreferrer" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                      <span class="btn-text">
+                        <span class="btn-text-inner">Awwwards</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li class="btn btn-link btn-link-external">
+                    <a href="https://www.instagram.com/codebydennis/" target="_blank" rel="noopener noreferrer" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                      <span class="btn-text">
+                        <span class="btn-text-inner">Instagram</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li class="btn btn-link btn-link-external">
+                    <a href="https://twitter.com/codebydennis" target="_blank" rel="noopener noreferrer" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                      <span class="btn-text">
+                        <span class="btn-text-inner">Twitter</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li class="btn btn-link btn-link-external">
+                    <a href="https://www.linkedin.com/in/dennissnellenberg/" target="_blank" rel="noopener noreferrer" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                      <span class="btn-text">
+                        <span class="btn-text-inner">LinkedIn</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </header>
+
+      <!-- Streamlined Dark Contact Footer -->
+      <footer class="section footer footer-contact theme-dark">
+        <div class="container no-padding">
+          <div class="row bottom-footer">
+            <div class="flex-col">
+              <div class="credits">
+                <h5>Version</h5>
+                <p>2022 © Edition</p>
+              </div>
+              <div class="time">
+                <h5>Local time</h5>
+                <p><span id="timeSpan">09:41 PM CET</span></p>
+              </div>
+            </div>
+            <div class="flex-col">
+              <div class="socials">
+                <h5>Socials</h5>
+                <ul>
+                  <li class="btn btn-link btn-link-external">
+                    <a href="https://www.awwwards.com/dennissnellenberg/" target="_blank" rel="noopener noreferrer" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                      <span class="btn-text">
+                        <span class="btn-text-inner">Awwwards</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li class="btn btn-link btn-link-external">
+                    <a href="https://www.instagram.com/codebydennis/" target="_blank" rel="noopener noreferrer" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                      <span class="btn-text">
+                        <span class="btn-text-inner">Instagram</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li class="btn btn-link btn-link-external">
+                    <a href="https://twitter.com/codebydennis" target="_blank" rel="noopener noreferrer" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                      <span class="btn-text">
+                        <span class="btn-text-inner">Twitter</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li class="btn btn-link btn-link-external">
+                    <a href="https://www.linkedin.com/in/dennissnellenberg/" target="_blank" rel="noopener noreferrer" class="btn-click magnetic" data-strength="20" data-strength-text="10">
+                      <span class="btn-text">
+                        <span class="btn-text-inner">LinkedIn</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
+                <div class="stripe"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script defer src="assets/js/main.js"></script>
+</body>
+</html>

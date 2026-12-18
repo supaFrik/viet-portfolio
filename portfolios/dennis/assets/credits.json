@@ -1,0 +1,123 @@
+{
+  "sourceSite": "https://dennissnellenberg.com/",
+  "author": "Dennis Snellenberg (Code by Dennis)",
+  "notes": "All assets were localized from the user-specified reference portfolio (homepage, /work archive, /about, and /contact) for standalone offline playback.",
+  "images": [
+    {
+      "localPath": "assets/img/DSC07033.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/assets/img/DSC07033.jpg",
+      "dimensions": "3000x3141",
+      "usage": "Hero full-bleed portrait"
+    },
+    {
+      "localPath": "assets/img/DSC07033-Cut-Color-1080.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/assets/img/DSC07033-Cut-Color-1080.jpg",
+      "dimensions": "1080x1080",
+      "usage": "Contact header and footer circular inline avatar"
+    },
+    {
+      "localPath": "assets/img/DSC07312-2.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/assets/img/DSC07312-2.jpg",
+      "dimensions": "1200x1800",
+      "usage": "About page primary editorial portrait"
+    },
+    {
+      "localPath": "assets/img/DSC07079.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/assets/img/DSC07079.jpg",
+      "dimensions": "2048x1365",
+      "usage": "About page Awwwards jury section photograph"
+    },
+    {
+      "localPath": "assets/img/thumbnail-twice.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/media/pages/work/twice/0ab7e43954-1710404752/thumbnail-twice-810x810-crop-q72.jpg",
+      "dimensions": "810x810",
+      "usage": "TWICE project thumbnail"
+    },
+    {
+      "localPath": "assets/img/thumbnail-thedamai.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/media/pages/work/the-damai/b511d32d21-1710452224/thumbnail-thedamai-v2-810x810-crop-q72.jpg",
+      "dimensions": "810x810",
+      "usage": "The Damai project thumbnail"
+    },
+    {
+      "localPath": "assets/img/thumbnail-fabric.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/media/pages/work/fabric/ac07564a5f-1688453092/thumbnail-fabric-darkgray-810x810-crop-q72.jpg",
+      "dimensions": "810x810",
+      "usage": "FABRIC™ project thumbnail"
+    },
+    {
+      "localPath": "assets/img/thumbnail-aanstekelijk.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/media/pages/work/aanstekelijk/441187fb44-1687423090/thumbnail-aanstekelijk-810x810-crop-q72.jpg",
+      "dimensions": "810x810",
+      "usage": "Aanstekelijk project thumbnail"
+    },
+    {
+      "localPath": "assets/img/thumbnail-base-create.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/media/pages/work/base-create/1f2468ab51-1680179645/thumbnail-base-desktop-810x810-crop-q72.jpg",
+      "dimensions": "810x810",
+      "usage": "Base Create project thumbnail"
+    },
+    {
+      "localPath": "assets/img/thumbnail-avvr.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/media/pages/work/avvr/4d2a7758a4-1672918357/thumbnail-avvr-v2-810x810-crop-q72.jpg",
+      "dimensions": "810x810",
+      "usage": "AVVR project thumbnail"
+    },
+    {
+      "localPath": "assets/img/thumbnail-graphichunters.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/media/pages/work/graphichunters/0daec771af-1660128857/thumbnail-gh-810x810-crop-q72.jpg",
+      "dimensions": "810x810",
+      "usage": "GraphicHunters project thumbnail"
+    },
+    {
+      "localPath": "assets/img/thumbnail-futuregoals.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/media/pages/work/future-goals/614e28a662-1653057688/thumbnail-futuregoals-810x810-crop-q72.jpg",
+      "dimensions": "810x810",
+      "usage": "Future Goals project thumbnail"
+    },
+    {
+      "localPath": "assets/img/thumbnail-atypikal.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/media/pages/work/atypikal/fd1951ffc9-1646837277/thumbnail-atypikal-810x810-crop-q72.jpg",
+      "dimensions": "810x810",
+      "usage": "Atypikal project thumbnail"
+    },
+    {
+      "localPath": "assets/img/thumbnail-onenil.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/media/pages/work/one-nil/288460827e-1646837272/thumbnail-onenil-v3-810x810-crop-q72.jpg",
+      "dimensions": "810x810",
+      "usage": "One:Nil project thumbnail"
+    },
+    {
+      "localPath": "assets/img/thumbnail-andyhardy.jpg",
+      "sourceUrl": "https://dennissnellenberg.com/media/pages/work/andy-hardy/f152b03247-1646837253/thumbnail-andyhardy-810x810-crop-q72.jpg",
+      "dimensions": "810x810",
+      "usage": "Andy Hardy project thumbnail"
+    }
+  ],
+  "fonts": [
+    {
+      "localPath": "assets/fonts/NeueMontreal-Light.otf",
+      "sourceUrl": "https://dennissnellenberg.com/assets/fonts/NeueMontreal-Light.otf"
+    },
+    {
+      "localPath": "assets/fonts/NeueMontreal-LightItalic.otf",
+      "sourceUrl": "https://dennissnellenberg.com/assets/fonts/NeueMontreal-LightItalic.otf"
+    },
+    {
+      "localPath": "assets/fonts/NeueMontreal-Regular.otf",
+      "sourceUrl": "https://dennissnellenberg.com/assets/fonts/NeueMontreal-Regular.otf"
+    },
+    {
+      "localPath": "assets/fonts/NeueMontreal-Italic.otf",
+      "sourceUrl": "https://dennissnellenberg.com/assets/fonts/NeueMontreal-Italic.otf"
+    },
+    {
+      "localPath": "assets/fonts/NeueMontreal-Bold.otf",
+      "sourceUrl": "https://dennissnellenberg.com/assets/fonts/NeueMontreal-Bold.otf"
+    },
+    {
+      "localPath": "assets/fonts/NeueMontreal-BoldItalic.otf",
+      "sourceUrl": "https://dennissnellenberg.com/assets/fonts/NeueMontreal-BoldItalic.otf"
+    }
+  ]
+}
