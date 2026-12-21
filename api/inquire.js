@@ -1,4 +1,40 @@
+import https from 'node:https';
+
 const ALLOWED_TOPICS = new Set(['Custom portfolio', 'AI workflow', 'General']);
+
+function postJsonIPv4(urlStr, payload, timeoutMs = 8000) {
+  return new Promise((resolve, reject) => {
+    const url = new URL(urlStr);
+    const data = JSON.stringify(payload);
+    const req = https.request(
+      {
+        hostname: url.hostname,
+        port: url.port || 443,
+        path: url.pathname + url.search,
+        method: 'POST',
+        family: 4,
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(data)
+        }
+      },
+      (res) => {
+        let body = '';
+        res.setEncoding('utf8');
+        res.on('data', (chunk) => { body += chunk; });
+        res.on('end', () => {
+          resolve({ status: res.statusCode || 0, text: body });
+        });
+      }
+    );
+    req.setTimeout(timeoutMs, () => {
+      req.destroy(new Error(`Request timeout (${timeoutMs}ms)`));
+    });
+    req.on('error', reject);
+    req.write(data);
+    req.end();
+  });
+}
 
 function clean(value, maxLen) {
   return String(value || '')
@@ -85,19 +121,14 @@ export async function POST(request) {
     ].filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''));
 
     deliveries.push(
-      fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: lines.join('\n'),
-          parse_mode: 'HTML',
-          disable_web_page_preview: true
-        })
-      }).then(async (res) => {
-        if (!res.ok) {
-          const errText = await res.text();
-          throw new Error(`Telegram API ${res.status}: ${errText}`);
+      postJsonIPv4(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        chat_id: chatId,
+        text: lines.join('\n'),
+        parse_mode: 'HTML',
+        disable_web_page_preview: true
+      }).then((res) => {
+        if (res.status < 200 || res.status >= 300) {
+          throw new Error(`Telegram API ${res.status}: ${res.text}`);
         }
         return 'telegram';
       })
