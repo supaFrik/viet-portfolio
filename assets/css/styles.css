@@ -847,3 +847,59 @@ html[data-theme="light"] .Header-module-scss-module__t7BEda__panel {
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #fff;
 }
+
+
+/* About page — Khasiyev-style bio paragraphs and slash-prefixed proof list */
+.about-module-scss-module__6vdO3W__bio p {
+  margin: 0;
+}
+.about-module-scss-module__6vdO3W__bio p + p {
+  margin-top: var(--oi-s3, 16px);
+}
+.vt-about-highlights {
+  list-style: none;
+  margin: var(--oi-s4, 24px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--oi-ink-2);
+}
+.vt-about-highlights li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  line-height: 1.5;
+}
+.vt-about-highlights .vt-slash {
+  color: var(--oi-ink-3, var(--oi-ink-2));
+  opacity: 0.55;
+  font-family: var(--font-fragment-mono, ui-monospace, monospace);
+  user-select: none;
+}
+.vt-about-highlights a {
+  color: var(--oi-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--oi-hairline);
+  text-underline-offset: 3px;
+}
+.vt-about-highlights a:hover {
+  text-decoration-color: var(--oi-ink);
+}
+.profile-block ul {
+  list-style: none;
+  padding-left: 0;
+}
+.profile-block li {
+  position: relative;
+  padding-left: 16px;
+}
+.profile-block li::before {
+  content: "/";
+  position: absolute;
+  left: 0;
+  color: var(--oi-ink-2);
+  opacity: 0.45;
+  font-family: var(--font-fragment-mono, ui-monospace, monospace);
+}
