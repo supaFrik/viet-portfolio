@@ -849,7 +849,16 @@ html[data-theme="light"] .Header-module-scss-module__t7BEda__panel {
 }
 
 
-/* About page — Khasiyev-style bio paragraphs and slash-prefixed proof list */
+/* About block: keep both photos equal height */
+.AboutBlock-module-scss-module__gVFiMG__media {
+  align-items: stretch;
+}
+.AboutBlock-module-scss-module__gVFiMG__media .AboutBlock-module-scss-module__gVFiMG__photo {
+  aspect-ratio: 4 / 5 !important;
+  height: auto !important;
+}
+
+/* About page bio paragraphs and slash-prefixed proof list */
 .about-module-scss-module__6vdO3W__bio p {
   margin: 0;
 }
