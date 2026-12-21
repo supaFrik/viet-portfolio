@@ -408,6 +408,7 @@
     var params = new URLSearchParams(window.location.search);
     var initCat = params.get('category');
     if (initCat === 'client') initCat = 'fullstack';
+    if (initCat === 'workflows') initCat = 'lab';
     var currentCat = validCats.indexOf(initCat) !== -1 ? initCat : 'fullstack';
     var initView = params.get('view');
     var currentView = validViews.indexOf(initView) !== -1 ? initView : null;
@@ -478,7 +479,7 @@
       var visibleCount = Math.max(mosaicCount, listCount);
       if (countEl) {
         countEl.textContent = (currentCat === 'lab' && visibleCount === 0)
-          ? 'Lab / Coming soon'
+          ? 'AI Workflows / Available'
           : 'Index / ' + String(visibleCount).padStart(2, '0');
       }
     }

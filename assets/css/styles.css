@@ -927,3 +927,37 @@ html[data-theme="light"] .Header-module-scss-module__t7BEda__panel {
   font-family: var(--font-fragment-mono, ui-monospace, monospace);
   user-select: none;
 }
+
+/* Native editorial commission rows on Home + frameless offer notes on /work/ */
+.vt-commission-block {
+  margin-top: var(--oi-s6, 48px);
+}
+.vt-commission-label {
+  display: block;
+  margin-bottom: var(--oi-s2, 12px);
+}
+.vt-work-offer {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--oi-s3, 20px);
+  flex-wrap: wrap;
+  margin: 0 0 var(--oi-s5, 32px);
+  padding: 0;
+  border: 0;
+}
+.vt-work-offer-text {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--oi-ink-2);
+}
+html[data-oi-filter="portfolios"] .vt-work-offer--portfolios {
+  display: flex;
+}
+html[data-oi-filter="lab"] .vt-work-offer--lab {
+  display: flex;
+  margin: var(--oi-s2, 12px) 0 var(--oi-s6, 48px);
+  padding: var(--oi-s4, 24px) 0;
+  border-top: 1px solid var(--oi-hairline);
+  border-bottom: 1px solid var(--oi-hairline);
+}

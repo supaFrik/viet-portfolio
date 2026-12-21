@@ -40,6 +40,7 @@
         var q = new URLSearchParams(location.search);
         var c = q.get('category');
         if (c === 'client') c = 'fullstack';
+        if (c === 'workflows') c = 'lab';
         var v = q.get('view');
         var d = document.documentElement;
         if (c && /^(fullstack|lab|portfolios)$/.test(c)) d.setAttribute('data-oi-filter', c);
@@ -91,7 +92,7 @@
 <div aria-label="Filter projects" class="WorkIndex-module-scss-module__GlJk1q__filters" role="group">
 
 <button aria-pressed="true" class="oi-pill is-active" data-filter="fullstack" type="button">Fullstack</button>
-<button aria-pressed="false" class="oi-pill" data-filter="lab" type="button">Lab</button>
+<button aria-pressed="false" class="oi-pill" data-filter="lab" type="button">AI Workflows</button>
 <button aria-pressed="false" class="oi-pill" data-filter="portfolios" type="button">Portfolios</button>
 </div>
 <div aria-label="View" class="WorkIndex-module-scss-module__GlJk1q__filters" role="group">
@@ -100,7 +101,15 @@
 </div>
 </div>
 
-<p class="lab-empty">AI Workflows &middot; Coming soon</p><div class="WorkIndex-module-scss-module__GlJk1q__listWrap">
+<div class="vt-work-offer vt-work-offer--portfolios">
+<p class="oi-sm vt-work-offer-text">Available as a starting point for your own portfolio, adapted to your work, copy and motion.</p>
+<a class="oi-btn is-white" href="mailto:tqv2005tc@gmail.com?subject=Portfolio%20Build%20Inquiry&amp;body=Hi%20Viet%2C%0A%0AI%27d%20like%20to%20commission%20a%20custom%20portfolio%20(inspired%20by%20Moisez%20%2F%20Aeruk%20%2F%20Dennis).%0AHere%20is%20a%20brief%20overview%20of%20my%20work%3A%20"><span aria-hidden="true" class="oi-dot"></span>Request a portfolio</a>
+</div>
+<div class="vt-work-offer vt-work-offer--lab lab-empty">
+<p class="oi-sm vt-work-offer-text">Custom automation wired around the tools you already use. No public case studies yet, reach out if you have a repetitive workflow worth automating.</p>
+<a class="oi-btn is-white" href="mailto:tqv2005tc@gmail.com?subject=AI%20Workflow%20Inquiry&amp;body=Hi%20Viet%2C%0A%0AI%27d%20like%20to%20discuss%20an%20AI%20workflow%20for%20my%20team.%0AHere%20is%20the%20process%20we%20want%20to%20automate%3A%20"><span aria-hidden="true" class="oi-dot"></span>Discuss a workflow</a>
+</div>
+<div class="WorkIndex-module-scss-module__GlJk1q__listWrap">
 <div aria-label="Selected works" class="IndexList-module-scss-module___iQeMq__list">
 <a class="IndexList-module-scss-module___iQeMq__row" data-cat="fullstack" data-preview="../assets/images/viet/work/vietwear/opening.webp" href="../work/vietwear/index.html">
 <span class="IndexList-module-scss-module___iQeMq__name">VietWear</span>
@@ -174,6 +183,6 @@
 <a class="oi-xs Footer-module-scss-module__DkSkqG__legal" href="../privacy/index.html">Privacy</a>
 </div>
 </footer>
-<script defer="" src="../assets/js/site.js?v=4"></script>
+<script defer="" src="../assets/js/site.js?v=5"></script>
 </body>
 </html>
