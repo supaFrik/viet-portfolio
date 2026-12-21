@@ -182,22 +182,200 @@
    * Interactive headline
    * ------------------------------------------------------------------ */
   function initCallDialog() {
-    const links = document.querySelectorAll('a[href^="mailto:"][href*="subject=Arrange"]');
+    var selector = [
+      'a[href^="mailto:"][href*="subject=Arrange"]',
+      'a[href^="mailto:"][href*="subject=Portfolio"]',
+      'a[href^="mailto:"][href*="subject=AI%20Workflow"]'
+    ].join(',');
+    var links = document.querySelectorAll(selector);
     if (!links.length) return;
-    const dialog = document.createElement('dialog');
+
+    var TOPICS = ['Custom portfolio', 'AI workflow', 'General'];
+    var activeTopic = 'General';
+    var currentFallbackHref = links[0].href;
+
+    var dialog = document.createElement('dialog');
     dialog.className = 'call-dialog';
-    dialog.setAttribute('aria-labelledby', 'call-heading');
-    dialog.innerHTML = '<form method="dialog"><button aria-label="Close scheduling panel" autofocus>Close</button></form>' +
-      '<h2 id="call-heading">Book a call</h2><p>Email me a time and your time zone. I?ll reply to confirm.</p>' +
-      '<a class="oi-btn" data-email>Email Viet</a><a class="call-phone" href="tel:+84394497187">0394497187</a>';
-    dialog.querySelector('[data-email]').href = links[0].href;
+    dialog.setAttribute('aria-labelledby', 'inquire-heading');
+    dialog.innerHTML =
+      '<div class="vt-dialog-head">' +
+        '<span class="oi-xs oi-faint">Inquire / Direct</span>' +
+        '<div class="vt-dialog-head-right">' +
+          '<span class="oi-xs"><span class="oi-muted vt-dialog-clock"></span> <span style="font-weight:500">Hanoi</span></span>' +
+          '<button type="button" class="vt-dialog-close" aria-label="Close inquiry dialog">&times;</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="vt-dialog-body">' +
+        '<h2 id="inquire-heading" class="oi-h2 vt-dialog-title">Start a <span class="oi-serif">conversation</span>.</h2>' +
+        '<p class="oi-sm vt-dialog-sub">Share a quick note on what you are building. Messages go straight to my inbox.</p>' +
+        '<form class="vt-inquire-form" novalidate>' +
+          '<div class="vt-inquire-topics" role="group" aria-label="Project topic">' +
+            TOPICS.map(function (t) {
+              return '<button type="button" class="oi-pill" data-topic="' + t + '" aria-pressed="false">' + t + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="vt-inquire-row">' +
+            '<label class="vt-field">' +
+              '<span class="oi-xs oi-faint">Name</span>' +
+              '<input type="text" name="name" autocomplete="name" placeholder="Your name" required maxlength="100" />' +
+            '</label>' +
+            '<label class="vt-field">' +
+              '<span class="oi-xs oi-faint">Email, Telegram or Zalo</span>' +
+              '<input type="text" name="contact" autocomplete="email" placeholder="you@domain.com or @handle" required maxlength="160" />' +
+            '</label>' +
+          '</div>' +
+          '<label class="vt-field">' +
+            '<span class="oi-xs oi-faint">Project note</span>' +
+            '<textarea name="message" rows="3" placeholder="What are you looking to build or automate?" required maxlength="2000"></textarea>' +
+          '</label>' +
+          '<input type="text" name="website" class="vt-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />' +
+          '<p class="oi-xs vt-inquire-status" role="status" aria-live="polite"></p>' +
+          '<div class="vt-dialog-foot">' +
+            '<button type="submit" class="oi-btn is-white vt-inquire-submit"><span aria-hidden="true" class="oi-dot"></span><span>Send message</span></button>' +
+            '<div class="vt-dialog-alt">' +
+              '<a class="oi-xs vt-dialog-alt-link" data-email-fallback href="mailto:tqv2005tc@gmail.com">Email directly &#8599;&#65038;</a>' +
+              '<a class="oi-xs vt-dialog-alt-link" href="tel:+84394497187">0394497187</a>' +
+            '</div>' +
+          '</div>' +
+        '</form>' +
+      '</div>';
+
     document.body.append(dialog);
-    links.forEach(link => {
+
+    var closeBtn = dialog.querySelector('.vt-dialog-close');
+    var clockEl = dialog.querySelector('.vt-dialog-clock');
+    var form = dialog.querySelector('.vt-inquire-form');
+    var topicBtns = dialog.querySelectorAll('[data-topic]');
+    var statusEl = dialog.querySelector('.vt-inquire-status');
+    var submitBtn = dialog.querySelector('.vt-inquire-submit');
+    var submitLabel = submitBtn.querySelector('span:last-child');
+    var fallbackLink = dialog.querySelector('[data-email-fallback]');
+
+    function syncClock() {
+      if (!clockEl) return;
+      try {
+        clockEl.textContent = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Ho_Chi_Minh',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).format(new Date());
+      } catch (e) {}
+    }
+
+    function setTopic(topic) {
+      activeTopic = TOPICS.indexOf(topic) !== -1 ? topic : 'General';
+      topicBtns.forEach(function (btn) {
+        var on = btn.getAttribute('data-topic') === activeTopic;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+    }
+
+    function setStatus(text, kind) {
+      statusEl.textContent = text || '';
+      statusEl.className = 'oi-xs vt-inquire-status' + (kind ? ' is-' + kind : '');
+    }
+
+    function detectTopicFromHref(href) {
+      if (/subject=Portfolio/i.test(href)) return 'Custom portfolio';
+      if (/subject=AI(%20|\+)Workflow/i.test(href)) return 'AI workflow';
+      return 'General';
+    }
+
+    function openDialog(topic, fallbackHref) {
+      setTopic(topic);
+      currentFallbackHref = fallbackHref || 'mailto:tqv2005tc@gmail.com';
+      fallbackLink.href = currentFallbackHref;
+      setStatus('', '');
+      submitBtn.disabled = false;
+      submitLabel.textContent = 'Send message';
+      syncClock();
+      dialog.showModal();
+      var nameInput = form.querySelector('input[name="name"]');
+      if (nameInput) nameInput.focus();
+    }
+
+    topicBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setTopic(btn.getAttribute('data-topic'));
+      });
+    });
+
+    closeBtn.addEventListener('click', function () {
+      dialog.close();
+    });
+
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fd = new FormData(form);
+      var payload = {
+        topic: activeTopic,
+        name: String(fd.get('name') || '').trim(),
+        contact: String(fd.get('contact') || '').trim(),
+        message: String(fd.get('message') || '').trim(),
+        website: String(fd.get('website') || '').trim(),
+        page: window.location.pathname + window.location.search
+      };
+
+      if (!payload.name || !payload.contact || !payload.message) {
+        setStatus('Please fill in your name, contact and a short note.', 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Sending...';
+      setStatus('', '');
+
+      fetch('/api/inquire', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return { ok: false }; }).then(function (data) {
+            return { status: res.status, data: data };
+          });
+        })
+        .then(function (result) {
+          if (result.status >= 200 && result.status < 300 && result.data && result.data.ok) {
+            form.reset();
+            setStatus('Message sent. I will reply soon.', 'success');
+            submitLabel.textContent = 'Sent';
+            return;
+          }
+          var fallbackBody = encodeURIComponent(
+            'Hi Viet,\n\nTopic: ' + payload.topic +
+            '\nFrom: ' + payload.name + ' (' + payload.contact + ')' +
+            '\n\n' + payload.message
+          );
+          fallbackLink.href = 'mailto:tqv2005tc@gmail.com?subject=' +
+            encodeURIComponent(payload.topic + ' inquiry') + '&body=' + fallbackBody;
+
+          var errMsg = (result.data && result.data.error)
+            ? result.data.error
+            : 'Direct inbox is unavailable here. Use "Email directly" below to send your note.';
+          setStatus(errMsg, 'error');
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Send message';
+        })
+        .catch(function () {
+          setStatus('Could not reach the server. Use "Email directly" below to send your note.', 'error');
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Send message';
+        });
+    });
+
+    links.forEach(function (link) {
       link.setAttribute('aria-haspopup', 'dialog');
-      link.addEventListener('click', event => {
+      link.addEventListener('click', function (event) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        dialog.showModal();
+        openDialog(detectTopicFromHref(link.getAttribute('href') || ''), link.href);
       });
     });
   }
