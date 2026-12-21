@@ -466,12 +466,20 @@
       }
 
       var cells = indexEl.querySelectorAll('.WorkIndex-module-scss-module__GlJk1q__mosaic [data-cat]');
-      var visibleCount = 0;
+      var rows = indexEl.querySelectorAll('.IndexList-module-scss-module___iQeMq__list [data-cat]');
+      var mosaicCount = 0;
+      var listCount = 0;
       cells.forEach(function (cell) {
-        if (currentCat === 'all' || cell.getAttribute('data-cat') === currentCat) visibleCount++;
+        if (currentCat === 'all' || cell.getAttribute('data-cat') === currentCat) mosaicCount++;
       });
+      rows.forEach(function (row) {
+        if (currentCat === 'all' || row.getAttribute('data-cat') === currentCat) listCount++;
+      });
+      var visibleCount = Math.max(mosaicCount, listCount);
       if (countEl) {
-        countEl.textContent = 'Index / ' + String(visibleCount).padStart(2, '0');
+        countEl.textContent = (currentCat === 'lab' && visibleCount === 0)
+          ? 'Lab / Coming soon'
+          : 'Index / ' + String(visibleCount).padStart(2, '0');
       }
     }
 
@@ -807,6 +815,46 @@
     initLightbox();
     initResumeActions();
     initLabDemos();
+    initFooterLoops();
+  }
+
+  function initFooterLoops() {
+    var loops = document.querySelectorAll('.Footer-module-scss-module__DkSkqG__loop');
+    loops.forEach(function (wrap) {
+      var video = wrap.querySelector('video');
+      var poster = wrap.querySelector('.Footer-module-scss-module__DkSkqG__loopPoster');
+      var toggle = wrap.querySelector('.Footer-module-scss-module__DkSkqG__loopToggle');
+      if (!video) return;
+      var playIcon = toggle ? toggle.querySelector('.vt-loop-play') : null;
+      var pauseIcon = toggle ? toggle.querySelector('.vt-loop-pause') : null;
+
+      function sync() {
+        var paused = video.paused;
+        if (poster) {
+          if (paused && video.currentTime === 0) poster.removeAttribute('data-hidden');
+          else poster.setAttribute('data-hidden', 'true');
+        }
+        if (playIcon) playIcon.toggleAttribute('data-on', paused);
+        if (pauseIcon) pauseIcon.toggleAttribute('data-on', !paused);
+        if (toggle) toggle.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' video');
+      }
+
+      video.addEventListener('play', sync);
+      video.addEventListener('playing', sync);
+      video.addEventListener('pause', sync);
+
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          if (video.paused) video.play().catch(sync);
+          else video.pause();
+        });
+      }
+
+      sync();
+      if (!prefersReducedMotion()) {
+        video.play().catch(sync);
+      }
+    });
   }
 
   if (document.readyState === 'loading') {
@@ -845,10 +893,10 @@
 
     function draw(now) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      waves = waves.filter(w => !reduced.matches && now - w.start < 900);
+      waves = waves.filter(w => !reduced.matches && now - w.start < 1150);
       for (const wave of waves) {
-        const t = Math.max(0, (now - wave.start) / 900);
-        const radius = wave.reach * (.32 + .68 * t);
+        const t = Math.max(0, (now - wave.start) / 1150);
+        const radius = wave.reach * (.28 + .72 * t);
         const left = Math.max(0, Math.floor(wave.x - radius));
         const top = Math.max(0, Math.floor(wave.y - radius));
         const right = Math.min(canvas.width, Math.ceil(wave.x + radius));
@@ -861,7 +909,7 @@
             const distance = Math.sqrt(dx * dx + dy * dy);
             if (distance >= radius) continue;
             const depth = (radius - distance) / radius;
-            const bend = Math.sin((radius - distance) * .19) * Math.sin(depth * Math.PI) * (1 - t) * 9;
+            const bend = Math.sin((radius - distance) * .13) * Math.sin(depth * Math.PI) * (1 - t) * 12;
             const offset = bend / Math.max(distance, 1);
             const sx = Math.max(0, Math.min(canvas.width - 1, Math.round(x + dx * offset)));
             const sy = Math.max(0, Math.min(canvas.height - 1, Math.round(y + dy * offset)));
@@ -906,7 +954,7 @@
       }
       waves = waves.slice(-3);
       waves.push({x:event.clientX - box.left, y:event.clientY - box.top,
-        reach:Math.min(105, width * .38), start:now});
+        reach:Math.min(240, Math.max(width, height) * .62), start:now});
       if (!frame) frame = requestAnimationFrame(draw);
     }
     art.addEventListener('pointerdown', disturb, {passive:true});

@@ -653,3 +653,197 @@ body .actions .oi-btn[href*="subject=Arrange"] {display:inline-flex;align-items:
   .viet-title .java-peek {background:var(--oi-canvas);box-shadow:0 0 0 3px var(--oi-canvas)}
   .flow-peek {min-width:175px}
 }
+
+
+/* --------------------------------------------------------------------------
+ * Viet Trinh — index.zip layout additions (Showreel credit, MakersWall & Footer loop placeholders)
+ * -------------------------------------------------------------------------- */
+.vt-showreel-reel {
+  background: var(--oi-card, #111);
+}
+a.vt-showreel-credit,
+html[data-theme="light"] a.vt-showreel-credit,
+html[data-theme="dark"] a.vt-showreel-credit {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(10, 10, 12, 0.68);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 11px;
+  line-height: 1;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: opacity var(--oi-dur, 180ms) var(--oi-ease, ease), background var(--oi-dur, 180ms) var(--oi-ease, ease);
+}
+a.vt-showreel-credit:hover {
+  background: rgba(10, 10, 12, 0.88);
+  color: #fff;
+}
+.vt-showreel-reel .Showreel-module-scss-module__iuhO6W__toggle {
+  background: rgba(10, 10, 12, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+a.profile-badge,
+html[data-theme="dark"] a.profile-badge,
+html[data-theme="light"] a.profile-badge {
+  background: #fff;
+  color: #121212;
+  height: 136px;
+  width: 32px;
+  overflow: hidden;
+}
+a.profile-badge b,
+a.profile-badge span {
+  color: #121212;
+}
+@media (max-width: 999px) {
+  a.profile-badge {
+    display: none !important;
+  }
+}
+header.Header-module-scss-module__t7BEda__isScrolled {
+  background: color-mix(in srgb, var(--oi-canvas) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Solid opaque Contact dropdown with crisp dark/light contrast */
+.Header-module-scss-module__t7BEda__panel {
+  background: var(--oi-canvas) !important;
+  border: 1px solid var(--oi-hairline);
+  border-radius: var(--oi-r, 8px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+  z-index: 120;
+}
+html[data-theme="dark"] .Header-module-scss-module__t7BEda__panel {
+  background: #141210 !important;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+html[data-theme="light"] .Header-module-scss-module__t7BEda__panel {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+.Header-module-scss-module__t7BEda__panelItem {
+  color: var(--oi-ink);
+}
+.Header-module-scss-module__t7BEda__panelMeta {
+  color: var(--oi-ink-2) !important;
+  opacity: 0.85;
+}
+.Header-module-scss-module__t7BEda__panelItem:hover .Header-module-scss-module__t7BEda__panelMeta {
+  color: var(--oi-invert-ink) !important;
+  opacity: 1;
+}
+.Header-module-scss-module__t7BEda__panel .Header-module-scss-module__t7BEda__panelCta {
+  background: var(--oi-invert-bg) !important;
+  color: var(--oi-invert-ink) !important;
+}
+.Header-module-scss-module__t7BEda__panel .Header-module-scss-module__t7BEda__panelCta .Header-module-scss-module__t7BEda__ctaMeta {
+  color: var(--oi-invert-ink) !important;
+  opacity: 0.85;
+}
+
+/* About page: keep H1 above the fold and prevent portrait stretching */
+@media (min-width: 768px) {
+  .about-module-scss-module__6vdO3W__spread {
+    align-items: flex-start;
+  }
+  .about-module-scss-module__6vdO3W__nameCol {
+    justify-content: flex-start;
+    position: sticky;
+    top: 96px;
+  }
+  .about-module-scss-module__6vdO3W__infoCol {
+    align-items: flex-start;
+  }
+  .about-module-scss-module__6vdO3W__portrait {
+    aspect-ratio: 2 / 3;
+    min-height: 0;
+    max-height: 540px;
+    align-self: flex-start;
+  }
+}
+
+/* Subpage footer portrait framing (upright 2730x4096 inside landscape slot) */
+.vt-footer-photo img {
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+.Showreel-module-scss-module__iuhO6W__aside.current {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--oi-r);
+}
+.Showreel-module-scss-module__iuhO6W__aside.current canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.vt-wall-placeholder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  background: var(--oi-card, rgba(255, 255, 255, 0.03));
+  border: 1px dashed var(--oi-hairline);
+  transition: border-color var(--oi-dur, 180ms) var(--oi-ease, ease), background var(--oi-dur, 180ms) var(--oi-ease, ease);
+}
+.MakersWall-module-scss-module__cXl0Ca__item:hover .vt-wall-placeholder {
+  border-color: var(--oi-ink-2);
+  background: var(--oi-hairline);
+}
+.vt-wall-index {
+  font-family: var(--font-fragment-mono, ui-monospace, monospace);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--oi-ink-2);
+  opacity: 0.7;
+}
+.vt-wall-hint {
+  font-size: 11px;
+  color: var(--oi-ink-2);
+  opacity: 0.45;
+}
+.vt-ar-wide { aspect-ratio: 2 / 1; }
+.vt-ar-16x10 { aspect-ratio: 16 / 10; }
+.vt-ar-3x2 { aspect-ratio: 3 / 2; }
+.vt-ar-4x3 { aspect-ratio: 4 / 3; }
+.vt-ar-square { aspect-ratio: 1 / 1; }
+.vt-ar-tall { aspect-ratio: 4 / 5; }
+
+.AboutBlock-module-scss-module__gVFiMG__photo.ripple-portrait canvas,
+.AboutBlock-module-scss-module__gVFiMG__photo.current canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Footer cinematic loop video toggle glyphs */
+.Footer-module-scss-module__DkSkqG__loopToggle svg {
+  display: none;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+.Footer-module-scss-module__DkSkqG__loopToggle svg[data-on="true"] {
+  display: block;
+}
+.Footer-module-scss-module__DkSkqG__loopToggle {
+  background: rgba(10, 10, 12, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
