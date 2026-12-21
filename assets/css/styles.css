@@ -912,3 +912,18 @@ html[data-theme="light"] .Header-module-scss-module__t7BEda__panel {
   opacity: 0.45;
   font-family: var(--font-fragment-mono, ui-monospace, monospace);
 }
+
+.vt-resume-blurb {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  margin-top: 6px;
+  color: var(--oi-ink-2);
+}
+.vt-resume-blurb .vt-slash {
+  color: var(--oi-ink-3, var(--oi-ink-2));
+  opacity: 0.55;
+  font-family: var(--font-fragment-mono, ui-monospace, monospace);
+  user-select: none;
+}

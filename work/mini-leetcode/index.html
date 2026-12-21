@@ -73,8 +73,8 @@
 <aside class="ProjectDetail-module-scss-module__KQ76dq__rail">
 <a class="ProjectDetail-module-scss-module__KQ76dq__back" href="../../work/index.html">← Back</a>
 <h1 class="ProjectDetail-module-scss-module__KQ76dq__name">Mini LeetCode</h1>
-<p class="ProjectDetail-module-scss-module__KQ76dq__intro">I built the backend for a two-person coding platform where students submit solutions and see which tests passed.</p>
-<div class="ProjectDetail-module-scss-module__KQ76dq__meta"><span class="oi-sm oi-muted">Spring Boot &middot; Redis &middot; Docker</span></div>
+<p class="ProjectDetail-module-scss-module__KQ76dq__intro">An online coding judge built by two people where students submit multi-file assignments straight from their editor and see test results in seconds.</p>
+<div class="ProjectDetail-module-scss-module__KQ76dq__meta"><span class="oi-sm oi-muted">Backend lead &middot; Two-person team &middot; 2026</span></div>
 <div class="ProjectDetail-module-scss-module__KQ76dq__railLinks">
 <a class="ProjectDetail-module-scss-module__KQ76dq__railLink" href="https://github.com/supaFrik" rel="noreferrer" target="_blank">↗︎ GitHub (@supaFrik)</a>
 </div>
@@ -87,14 +87,14 @@
 <img alt="Mini LeetCode Problem Workspace on MacBook Pro" class="mac-photo" data-full="../../assets/images/viet/work/mini-leetcode/01-workspace.png" decoding="async" fetchpriority="high" height="960" src="../../assets/images/viet/work/mini-leetcode/opening.webp" width="640"/>
 </button>
 </div>
-<div class="ProjectRiver-module-scss-module__4nXYKG__block oi-prose"><h2>Running a submission</h2><p>The API queues each submission in Redis. A worker runs the code in an isolated container with networking disabled.</p></div>
+<div class="ProjectRiver-module-scss-module__4nXYKG__block oi-prose"><h2>Queued and isolated by default</h2><p>Student code is untrusted by nature. Each submission goes into a background queue and runs inside a single-use sandbox with no network access and strict time and memory limits. The web server never touches the runner directly, so a bad submission cannot stall the platform for everyone else.</p></div>
 <!-- Screen 2: Results in Studio Display -->
 <div class="ProjectRiver-module-scss-module__4nXYKG__row">
 <button aria-label="Enlarge Mini LeetCode Verdict Results screen (2 of 5)" class="ProjectRiver-module-scss-module__4nXYKG__tile vt-tile-mockup" type="button">
 <img alt="Mini LeetCode Judge Verdict &amp; Runtime Metrics" class="mac-photo" data-full="../../assets/images/viet/work/mini-leetcode/02-results.png" decoding="async" height="1200" loading="lazy" src="../../assets/images/viet/work/mini-leetcode/02-results.png" width="1600"/>
 </button>
 </div>
-<div class="ProjectRiver-module-scss-module__4nXYKG__block oi-prose"><h2>Grading Java projects</h2><p>Students can submit several classes together. The judge compiles them as one project before running the tests.</p></div>
+<div class="ProjectRiver-module-scss-module__4nXYKG__block oi-prose"><h2>Real projects, not just single functions</h2><p>Coursework rarely fits inside one file. Students submit multiple classes together and the judge compiles them as a single project before running every test case, returning exact pass or fail feedback right away.</p></div>
 <!-- Screen 3 & 4: Study Plan & Submission History -->
 <div class="ProjectRiver-module-scss-module__4nXYKG__row">
 <button aria-label="Enlarge Mini LeetCode Study Plan screen (3 of 5)" class="ProjectRiver-module-scss-module__4nXYKG__tile vt-tile-mockup" type="button">
@@ -104,7 +104,7 @@
 <img alt="Mini LeetCode Submission History &amp; Analytics" class="mac-photo" data-full="../../assets/images/viet/work/mini-leetcode/04-history.png" decoding="async" height="1200" loading="lazy" src="../../assets/images/viet/work/mini-leetcode/04-history.png" width="1600"/>
 </button>
 </div>
-<div class="ProjectRiver-module-scss-module__4nXYKG__block oi-prose"><h2>Working in IntelliJ</h2><p>A plugin connects the editor to the same submission API, so students can check their code without switching to the browser.</p></div>
+<div class="ProjectRiver-module-scss-module__4nXYKG__block oi-prose"><h2>Submitted without leaving the editor</h2><p>A companion editor plugin connects straight to the submission service, so students check their work without copying files into a browser on every attempt. On the other side, instructors author new assignments, manage test cases and track submission history in one workspace.</p><h2>Credits</h2><p>Built alongside Duc Tri, who designed and built the frontend workspace and editor experience.</p></div>
 <!-- Screen 5: Problem Editor / Authoring in MacBook Pro -->
 <div class="ProjectRiver-module-scss-module__4nXYKG__row">
 <button aria-label="Enlarge Mini LeetCode Editor screen (5 of 5)" class="ProjectRiver-module-scss-module__4nXYKG__tile vt-tile-mockup" type="button">
@@ -149,6 +149,6 @@
 <a class="oi-xs Footer-module-scss-module__DkSkqG__legal" href="../../privacy/index.html">Privacy</a>
 </div>
 </footer>
-<script defer="" src="../../assets/js/site.js?v=3"></script>
+<script defer="" src="../../assets/js/site.js?v=4"></script>
 </body>
 </html>
