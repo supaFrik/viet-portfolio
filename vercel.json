@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/((?!assets/|draco/|.*\\..*).*)", "destination": "/index.html" }
+  ]
+}
